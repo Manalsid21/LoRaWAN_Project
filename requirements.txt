@@ -1,0 +1,10 @@
+# Python 3.12; versions recorded from the executed environment
+paho-mqtt==2.1.0
+mesa==3.5.1
+owlready2==0.51
+amqtt==0.12.1
+networkx==3.7
+numpy==2.3.5
+scipy==1.17.0
+matplotlib==3.10.8
+jsonschema==4.26.0

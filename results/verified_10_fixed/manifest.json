@@ -1,0 +1,49 @@
+{
+  "python": "3.12.8 (tags/v3.12.8:2dc476b, Dec  3 2024, 19:30:04) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "source_hash": "9db4073bec6f2249da074d1307c7aa35cc25f61326444d618204674b1cb90f04",
+  "versions": {
+    "paho-mqtt": "2.1.0",
+    "mesa": "3.5.1",
+    "owlready2": "0.51",
+    "amqtt": "0.12.1",
+    "networkx": "3.7",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8",
+    "jsonschema": "4.26.0"
+  },
+  "command": [
+    "C:\\Users\\univers\\Desktop\\Master\\S3\\SMA\\Projet\\Projet SMA\\Projet_LoRaWAN_Livrables\\LoRaWAN_Project_reviewed\\LoRaWAN_Project\\scripts\\run_experiments.py",
+    "--sizes",
+    "10",
+    "--seeds",
+    "11",
+    "--scenarios",
+    "selfish",
+    "nash",
+    "consensus",
+    "centralized",
+    "--output",
+    "results/verified_10_fixed",
+    "--port",
+    "18883"
+  ],
+  "runs": 4,
+  "device_sizes": [
+    10
+  ],
+  "seeds": [
+    11
+  ],
+  "scenarios": [
+    "selfish",
+    "nash",
+    "consensus",
+    "centralized"
+  ],
+  "failure_experiment": false,
+  "mqtt_port": 18883,
+  "output_directory": "C:\\Users\\univers\\Desktop\\Master\\S3\\SMA\\Projet\\Projet SMA\\Projet_LoRaWAN_Livrables\\LoRaWAN_Project_reviewed\\LoRaWAN_Project\\results\\verified_10_fixed",
+  "data_kind": "EXECUTED_ANALYTICAL_SIMULATION_WITH_REAL_MQTT"
+}

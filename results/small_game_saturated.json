@@ -1,0 +1,11 @@
+{
+  "agents": 6,
+  "resources": 2,
+  "profiles_enumerated": 729,
+  "feasible_profiles": 283,
+  "equilibria": 90,
+  "social_optimum": 11.94513922685533,
+  "worst_equilibrium_utility": 3.97691734228511,
+  "poa": 3.003617676396496,
+  "scope": "exact worst feasible pure equilibrium, reduced instance only"
+}
