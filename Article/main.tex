@@ -1,0 +1,731 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\pdfminorversion=7
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{tabularx}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,url,xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Spectrum and Duty-Cycle Sharing in Dense LoRaWAN Networks: Utility-Based End Devices and Congestion Games},
+  pdfauthor={Manal TIREKT, Yasmine RIDOUANE, Imad MRABET},
+  pdfsubject={Multi-agent resource allocation in dense LoRaWAN networks},
+  pdfkeywords={LoRaWAN, congestion games, Nash equilibrium, distributed consensus, MQTT, MILP}
+}
+\usepackage{cuted}
+\usepackage{capt-of}
+\usepackage{colortbl}
+\usepackage{microtype}
+
+
+\definecolor{MQTTHeader}{HTML}{234765}
+\definecolor{MQTTStripe}{HTML}{EAF2F8}
+
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\R}{\mathcal{R}}
+\newcommand{\A}{\mathcal{A}}
+\input{results.tex}
+\title{Spectrum and Duty-Cycle Sharing in Dense LoRaWAN Networks: Utility-Based End Devices and Congestion Games}
+
+\author{
+\IEEEauthorblockN{
+Manal TIREKT, Yasmine RIDOUANE, Imad MRABET
+}
+\IEEEauthorblockA{
+Master MSID, Semester 3 --- Multi-Agent Systems Applied to IoT\\
+Faculty of Sciences, Mohammed V University in Rabat, Morocco\\
+Research Project (Subject 22)\\
+Supervised by: Dr. Badr El Khalyly
+}
+}
+
+
+
+\renewcommand{\dbltopfraction}{0.98}
+\renewcommand{\textfraction}{0.02}
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\stripsep}{8pt plus 1pt minus 1pt}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Dense LoRaWAN networks face channel/SF contention, heterogeneous priorities, duty-cycle restrictions, and admission limits. We evaluate a utility-based multi-agent system integrating OWL knowledge, real MQTT control, feasible Nash best responses, gateway consensus, and certified aggregated MILP optimization. The initial campaign compares four policies for 100, 500, and 1,000 devices across five seeds, plus five gateway-failure experiments. Paired sensitivity campaigns use five matched seeds per configuration and vary the critical-device fraction (E2: 10--50\%) and analytical packet quota (E3: 8--32 per resource). For 1,000 devices, MILP achieves a 56.32\% mean utility gain at 40\% criticality and quota 32 (E2); at quota 8 and 20\% criticality (E3), its gain reaches 175.67\%, with critical-class expected PDR rising from 14.34\% to 69.26\%. Weighted-welfare gains need not raise global PDR, as telemetry reception may decline sharply. We distinguish observed equilibrium inefficiency from worst-case price of anarchy, and discuss model limitations. Reception and transmission-energy metrics come from an analytical radio model, not over-the-air measurements.
+
+\end{abstract}
+
+\begin{IEEEkeywords}
+LoRaWAN, multi-agent systems, utility-based allocation, congestion games, Nash equilibrium, distributed consensus, mixed-integer optimization, critical traffic, MQTT.
+\end{IEEEkeywords}
+
+\section{INTRODUCTION AND PROBLEM STATEMENT}
+Dense sensing networks share constrained radio resources despite competing application needs: a water meter tolerates delayed updates, whereas an alarm requires reliable reception. Devices must balance occupancy, energy, and transmission-time restrictions rather than prolong transmissions indefinitely.
+
+We study the transition from individual utility-based decisions to a multi-agent system. End-device agents select channels and spreading factors (SFs); gateway agents estimate load; an application agent supplies priority policy; and a network-server agent serializes admission and configuration changes. MQTT carries the laboratory control traffic, separating agent decisions from analytical radio reception.
+\newpage
+\noindent\textbf{Research questions.} We investigate:
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\item \textbf{Q1 (efficiency):} How far is a feasible noncooperative equilibrium from centralized social welfare?
+\item \textbf{Q2 (convergence):} What coordination effort is needed under restricted commands, including gateway failure?
+\item \textbf{Q3 (scalability):} How does modeled reception change at 100, 500, and 1,000 devices?
+\item \textbf{Q4 (criticality and capacity):} How do class composition and packet quotas affect welfare and class-specific reception?
+\end{itemize}
+\noindent\textbf{Contributions.} We provide (i) an executable Mesa implementation, (ii) a weighted-potential game with coupled capacity constraints, (iii) gateway-load averaging, (iv) a certified aggregated MILP optimum under homogeneous eligibility, and (v) reproducible density, failure, and E2/E3 sensitivity experiments. Large-network dynamics identify one feasible equilibrium, not necessarily the worst: we report its observed welfare ratio and reserve exact worst-case PoA for enumerated small games.
+
+\section{RELATED WORK}
+Radio choices and reception-point density jointly limit LoRa scalability, as explored experimentally and through simulation by Bor \emph{et al.}~\cite{bor2016}; Adelantado \emph{et al.} discuss wider LoRaWAN operating limits~\cite{adelantado2017}. We neither reuse their performance values nor equate our analytical reception model with theirs. Regional data-rate and channel conventions vary~\cite{regional}; the study's 1\% terminal duty budget is a model restriction, not a uniform rule for all EU863--870 sub-bands. Packet airtime follows Semtech's formulation~\cite{semtech}.
+
+Rosenthal establishes pure equilibria for congestion games~\cite{rosenthal1973}, while potential games relate unilateral utility changes to a common function~\cite{monderer1996}. Our positive application weights yield a weighted potential after normalization; coupled capacity constraints require a feasible-deviation equilibrium. Consensus depends on topology and faults~\cite{olfati2007}; we implement a directed averaging ring, not Byzantine consensus or ADMM. MQTT supplies publish/subscribe transport and LWT notification~\cite{mqtt}, distinct from radio-frame delivery.
+
+Related LoRaWAN methods include channel-selection games~\cite{khawam2022}, game-based power control~\cite{algumaei2022}, multi-agent online allocation~\cite{garrido2023}, and accelerated distributed allocation~\cite{spadaccino2024}. Thus game-based and multi-agent allocation are not novel in isolation. Priority-aware duty-cycle adaptation~\cite{acosta2026} and synchronized transmission allocation~\cite{liu2026} address different mechanisms. Spatial multi-gateway modeling~\cite{hoang2026} and fault-tolerant consensus research~\cite{zou2024} further expose limits of our independent-reception and crash-only assumptions.
+
+Our focused gap concerns comparing feasible individual adaptation with a class-weighted centralized optimum within one specified analytical model as critical-device prevalence and admission quota vary independently. E2/E3 measure this trade-off; they do not propose a new optimizer. Table~\ref{tab:gap} positions the eight selected studies.
+
+\begin{strip}
+\centering
+\captionof{table}{Comparative matrix of eight related studies, their methodological scope and the corresponding experimental focus of this work.}
+\label{tab:gap}
+\begingroup\scriptsize\setlength{\tabcolsep}{3.0pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{@{}p{.18\textwidth}p{.26\textwidth}p{.26\textwidth}X@{}}
+\toprule
+\textbf{Studies} & \textbf{Methods/objective} & \textbf{Outside the present evaluation} & \textbf{Focus of this study}\\\midrule
+Khawam~\cite{khawam2022}; Al-Gumaei~\cite{algumaei2022} & Channel-selection games; game-based power optimization & Multi-operator competition and transmit-power/SINR optimization & Feasible Nash vs. class-weighted social welfare\\
+Garrido-Hidalgo~\cite{garrido2023}; Spadaccino~\cite{spadaccino2024} & Multi-agent online allocation; distributed acceleration & Their implementations' runtime/complexity is not benchmarked here & Fixed-model admission, seeded reproducibility\\
+Acosta-Garcia~\cite{acosta2026}; Liu~\cite{liu2026} & Priority-aware adaptive traffic; synchronized transmissions & Adaptive packet generation and TDMA-style synchronization & E2 criticality fraction and E3 analytical capacity\\
+Hoang~\cite{hoang2026}; Zou~\cite{zou2024} & Spatial multi-gateway analysis; fault-tolerant consensus survey & Real spatial interference and Byzantine/partition failures & Disclose radio assumptions; crash/LWT recovery only\\
+\bottomrule
+\end{tabularx}\endgroup
+\end{strip}
+
+
+
+% ================================================
+% III. PROPOSED ARCHITECTURE
+% ================================================
+
+\section{PROPOSED ARCHITECTURE}
+
+% ================================================
+% FIGURE 1 - SYSTEM ARCHITECTURE
+% ================================================
+
+\begin{strip}
+
+\centering
+
+\includegraphics[
+    width=0.70\textwidth,
+    height=0.40\textheight,
+    keepaspectratio
+]{figures/architecture.png}
+
+\captionof{figure}{
+Proposed system architecture. All inter-component control
+messages cross the real MQTT broker.
+Ontology lookup is performed locally.
+Sensors, radio reception, and actuators
+are software models, not deployed hardware.
+}
+
+\label{fig:architecture}
+
+\end{strip}
+
+
+% ================================================
+% AGENTS, KNOWLEDGE AND CONTROL PLANE
+% ================================================
+
+\subsection{Agents, Knowledge, and Control Plane}
+The abstract \code{Agent} updates state and advances the simulation; \code{UtilityAgent} adds decision and utility methods. Its specializations are \code{EndDeviceAgent}, \code{GatewayAgent}, \code{NetworkServerAgent}, and \code{ApplicationAgent}. Figures~\ref{fig:agents} and~\ref{fig:services} show their class structure.
+
+% ================================================
+% FIGURE 2 - AGENT CLASS DIAGRAM
+% ================================================
+
+\begin{strip}
+
+\centering
+
+\includegraphics[
+    width=0.70\textwidth,
+    height=0.60\textheight,
+    keepaspectratio
+]{figures/classes.png}
+
+\captionof{figure}{
+Agent-class diagram. Inheritance uses hollow
+triangles; the filled diamond signifies composition. Associations display multiplicities.
+Agents query an OWL knowledge base and
+use the MQTT transport.
+}
+
+\label{fig:agents}
+
+\end{strip}
+
+The end-device agent updates its state from synthetic sensor measurements:
+\begin{equation}S_t=\mathrm{Model}(S_{t-1},O_t,A_{t-1}).\end{equation}
+The agent stores observations and previous allocation, queries the ontology for utility and radio constraints, and evaluates feasible actions. The software \code{Actuator} confirms applied channel/SF state.
+
+
+
+The OWL ontology specifies application priorities, regulations, and coverage: alarm and telemetry weights are 5 and 1, the terminal duty budget is 0.01, and minimum SF is 7 for homogeneous coverage. Owlready2 queries explicit assertions~\cite{owl}, without an external reasoner.
+
+End devices independently propose utility-maximizing actions. The network server enforces centralized admission control and ordered commits: capacity is checked before execution, and allocation state changes only after simulated actuator acknowledgement. Gateway load estimates remain distributed. Removing centralized ordering would require another reservation protocol and proof.
+
+% ================================================
+% FIGURE 3 - UML COORDINATION CLASS DIAGRAM
+% ================================================
+
+\begin{strip}
+
+\centering
+
+\includegraphics[
+    width=0.70\textwidth,
+    height=0.60\textheight,
+    keepaspectratio
+]{figures/classes_coordination.pdf}
+
+\captionof{figure}{
+Supporting classes and the Strategy pattern.
+The runtime environment adopts one of four interchangeable
+policies. Sensor, actuator, message, game,
+and consensus classes complete the class structure.
+Cross-view links to MQTT and utility
+evaluation are illustrated in the complete class
+diagram in the supplementary design files.
+}
+
+\label{fig:services}
+
+\end{strip}
+
+
+
+% ==================================================
+% MQTT PROTOCOL
+% ==================================================
+
+\subsection{MQTT Protocol}
+
+Each run uses a unique \code{study/\{run\}} namespace. Table~\ref{tab:mqtt} specifies MQTT topics. Messages carry \code{schema\_version}, \code{message\_id}, \code{ts}, \code{source}, \code{value}, \code{unit}, \code{cycle}, and \code{kind}; request/reply exchanges add correlation UUIDs. The protocol specification defines topic-specific JSON fields.
+
+% ==================================================
+% MQTT TABLE - COLORED IEEE STYLE
+% ==================================================
+
+\begin{strip}
+
+\centering
+
+\captionof{table}{
+MQTT Topic Specification: Communication,
+QoS, Retained Messages, and LWT
+}
+\label{tab:mqtt}
+
+\begingroup
+\footnotesize
+
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+
+\begin{tabularx}{\textwidth}{
+@{}
+>{\raggedright\arraybackslash}X
+>{\raggedright\arraybackslash}p{.27\textwidth}
+>{\centering\arraybackslash}p{.055\textwidth}
+>{\centering\arraybackslash}p{.09\textwidth}
+@{}
+}
+
+% Header
+
+\rowcolor{MQTTHeader}
+
+\textcolor{white}{\textbf{MQTT Topic}} &
+\textcolor{white}{\textbf{Purpose}} &
+\textcolor{white}{\textbf{QoS}} &
+\textcolor{white}{\textbf{Retained}} \\
+
+\midrule
+
+% Row 1
+\rowcolor{MQTTStripe}
+
+\path|application/{app}/device/{i}/event/up|
+& Sensor observation and correlated handling
+& 1 & No \\
+
+% Row 2
+
+\path|device/{i}/decide|
+& Current counts and decision request
+& 1 & No \\
+
+% Row 3
+\rowcolor{MQTTStripe}
+
+\path|device/{i}/command/down|
+& Set simulated radio configuration
+& 1 & No \\
+
+% Row 4
+
+\path|device/{i}/state|
+& Applied actuator state and acknowledgement
+& 1 & Yes \\
+
+% Row 5
+\rowcolor{MQTTStripe}
+
+\path|application/{app}/policy|
+& Application criticality and constraints
+& 1 & Yes \\
+
+% Row 6
+
+\path|gateway/{g}/init|,
+\path|gateway/{g}/mix|
+& Initialize and advance gateway consensus
+& 1 & No \\
+
+% Row 7
+\rowcolor{MQTTStripe}
+
+\path|lora/consensus/estimate/{g}|
+& Gateway estimate, epoch and iteration
+& 1 & No \\
+
+% Row 8
+
+\path|lora/consensus/0/choice/{i}|
+& Committed resource allocation choice
+& 1 & No \\
+
+% Row 9
+\rowcolor{MQTTStripe}
+
+\path|sma/agent/{id}/statut|
+& Online/offline status and MQTT LWT
+& 1 & Yes \\
+
+% Row 10
+
+\path|rpc/reply|
+& Correlated response to a request
+& 1 & No \\
+
+\bottomrule
+
+\end{tabularx}
+
+\endgroup
+
+\end{strip}
+
+
+The subscriptions \path|study/{run}/lora/consensus/estimate/+| and \path|study/{run}/#| illustrate single- and multilevel wildcards. QoS~1 can duplicate delivery; absolute resource-setting commands are idempotent when side-effect-free. Actuator state is retained for recovery, commands are not retained, and epoch identifiers reject obsolete gossip. Stronger replay protection remains future work.
+
+Gateways use separate MQTT sessions and retained offline Last Wills; other logical agents share a session. Thus LWT monitors gateway crashes, not independent failures of 1,000 device sessions. The anonymous loopback broker is a laboratory configuration; TLS/ACL examples are not experimentally validated. MQTT carries software control, not LoRaWAN radio frames.
+
+\section{GAME AND COORDINATION FORMALIZATION}
+\subsection{Resources, Actions, and Reception Model}
+Let $\R=\mathcal C\times\mathcal S$ contain channel/SF resources. Device $i$ chooses $a_i\in\A_i\subseteq\R\cup\{\bot\}$, where $\bot$ denotes deferral. Each offered period comprises one packet per device. The main study employs a 33-byte PHY payload, comprising 20 application bytes plus an assumed 13-byte LoRaWAN overhead. For SF $s$, bandwidth $B$, coding-rate index $CR=1$, explicit header $IH=0$, CRC enabled, and an eight-symbol preamble,
+\begin{align}
+T_{\rm sym}(s)&=2^s/B,\\
+L(s)&=\left\lceil\frac{8PL-4s+28+16CRC-20IH}{4(s-2DE)}\right\rceil,\\
+N_{\rm pay}(s)&=8+\max\left(L(s)(CR+4),0\right),\\
+T(s)&=(8+4.25+N_{\rm pay}(s))T_{\rm sym}(s),
+\end{align}
+where $DE=1$ when symbol time exceeds 16 ms~\cite{semtech}. This computes packet duration, not empirical radio propagation.
+
+With occupancy $n_r$, we adopt the analytical same-resource delivery probability
+\begin{equation}p_r(n_r)=q\exp\left[-2\max(n_r-1,0)T(s_r)/P\right],\label{eq:pdr}\end{equation}
+where $P$ is the offered-packet period and $q=1-(1-q_g)^G$ summarizes $G$ redundant gateways with assumed independent per-gateway reception $q_g$. The exponential represents an unslotted-ALOHA-inspired collision model. Channels and SFs are orthogonal in this analytical approximation; capture, cross-SF interference, fading, and retransmissions are excluded. PDR denotes modeled expected reception, not packet-level simulation or over-the-air measurement.
+
+\subsection{Utility and Coupled Feasibility}
+The project utility is implemented without altering its delivery and energy terms:
+\begin{equation}U_i(a)=w_i p_{a_i}(n_{a_i})-cE(a_i),\qquad E(r)=P_{\rm tx}T(s_r),\label{eq:utility}\end{equation}
+for an active action, and $U_i(\bot)=0$. $P_{\rm tx}$ is an illustrative electrical transmission power, not the radiated power. The coefficient $c$ converts joules to utility units.
+
+Eligible actions satisfy minimum-SF coverage and the terminal budget $T(s)/P\leq0.01$. Changing channels does not restore this terminal budget. Furthermore, shared admission requires
+\begin{equation}n_r\leq K_r=\min\left(K_{\rm admin},\left\lfloor\rho_{\max}P/T(s_r)\right\rfloor\right).\label{eq:capacity}\end{equation}
+$K_{\rm admin}=32$ is a declared administrative packet quota per resource and period, not a derived LoRaWAN demodulator capacity. The load cap $\rho_{\max}=0.35$ further limits aggregate airtime. An SF violating the duty budget yields zero capacity. Deferral is necessary when no feasible action improves the zero alternative.
+
+A feasible Nash equilibrium $a^{FNE}$ admits no profitable unilateral deviation respecting the shared capacities; as choices depend on others' occupancy, this is a generalized Nash equilibrium. Saturated resources can block individual moves even when a coordinated swap raises total welfare.
+
+\subsection{Weighted Potential and Best Responses}
+For fixed membership and reception parameter $q$, define
+\begin{equation}\Phi(a)=\sum_{r\in\R}\sum_{k=1}^{n_r(a)}p_r(k)-\sum_{i:a_i\ne\bot}\frac{cE(a_i)}{w_i}.\label{eq:potential}\end{equation}
+For any unilateral feasible change by device $i$, direct cancellation of unchanged resources gives
+\begin{equation}\Delta U_i=w_i\Delta\Phi.\end{equation}
+
+Because $w_i>0$, the weighted-potential identity makes every strict feasible utility improvement increase $\Phi$. Finitely many feasible profiles imply termination of strict improvement sequences; ties retain the current action. This relies on the proved weighted-potential relation, not on treating arbitrary heterogeneous radio games as exact potential games.
+
+The utility-maximizing action is $a_i^*\in\arg\max_{a_i\in\A_i(a_{-i})}U_i(a_i,a_{-i})$, including deferral. Sequential best responses start from a seeded feasible allocation and visit devices cyclically. The server validates each move, obtains actuator acknowledgement through MQTT, and updates occupancy. A full pass with no profitable feasible change triggers explicit verification of every unilateral alternative before recording the equilibrium certificate.
+
+% ================================================
+% UML SEQUENCE DIAGRAM - DECISION CYCLE
+% ================================================
+
+\begin{strip}
+
+\centering
+
+\includegraphics[
+    width=1\textwidth,
+    height=0.65\textheight,
+    keepaspectratio
+]{figures/decision_cycle.pdf}
+
+\captionof{figure}{
+UML sequence diagram illustrating the full multi-agent decision cycle, comprising state updates, knowledge-base queries, utility evaluation, distributed consensus iterations,
+convergence or timeout handling, and actuator
+command acknowledgement.
+}
+
+\label{fig:sequence}
+
+\end{strip}
+
+
+\subsection{Distributed Gateway Consensus and Restricted Commands}
+Gateway $g$ initially counts only its assigned observations in vector $z_g(0)$. Assignment relies on device identifier modulo the number of surviving gateways. In a directed ring, the update is
+\begin{equation}z_g(k+1)=\tfrac12 z_g(k)+\tfrac12 z_{g+1}(k).\end{equation}
+
+The doubly stochastic averaging matrix preserves the sum and, under the connected aperiodic mixing assumptions, converges to the mean. Multiplying an estimate by $G$ recovers total occupancy when local contributions do not overlap. Gateways exchange prior-iteration vectors over MQTT with epoch and iteration IDs; the scheduler waits for expected replies before advancing.
+
+Consensus stops below 0.04 devices of maximum pairwise disagreement in estimated totals. With an integer-valued preserved mean, nearest-integer rounding then recovers exact counts, checked against runtime accounting. This check is an invariant, not an observation injected into local averaging.
+
+After consensus, devices perform best responses with at most 16 committed configuration changes per decision round, resuming cyclic scans next round. A final full unchanged pass certifies equilibrium. The budget is experimental, not a calculated EU868 downlink limit; gossip iterations and decision rounds are different metrics.
+
+In failure tests, a gateway TCP socket closes without MQTT DISCONNECT; the broker publishes its offline Last Will. The server removes the member, redistributes observation ownership, adjusts the common reception parameter $q$ to two gateways, and starts a new epoch. Potential monotonicity applies within fixed membership, not across changes in $q$. The supplementary sequence diagram covers timeout and recovery.
+
+\subsection{Centralized Optimum and Price of Anarchy}
+Under homogeneous coverage and two weight classes, devices within a class are interchangeable. For each SF $s$ and each feasible pair $(k,t)$ of alarm and telemetry counts, denote
+\begin{equation}F_s(k,t)=(5k+t)p_s(k+t)-(k+t)cE_s.\end{equation}
+The integer variable $y_{skt}$ represents the number of channels allocated to that occupancy configuration. An exact aggregated formulation maximizes
+\begin{equation}\sum_{s,k,t}F_s(k,t)y_{skt},\end{equation}
+subject to $\sum_{k,t}y_{skt}=|\mathcal C|$ for every SF, $\sum ky_{skt}\leq N_A$, $\sum ty_{skt}\leq N_T$, and $y_{skt}\in\{0,\ldots,|\mathcal C|\}$. Each enumerated configuration already respects the duty and capacity rules. Since a device is assigned to one resource and all devices of a class share eligibility, any feasible aggregate solution can be mapped into individual assignments. Conversely, every individual assignment admits an aggregate representation. This establishes equivalence under the stated assumptions.
+
+SciPy's MILP interface calls HiGHS~\cite{scipy}. Only successful solver output with an optimality gap within tolerance is accepted; logs store status, gap, objective, and selected assignments. The optimizer rejects heterogeneous eligibility rather than asserting aggregated exactness beyond its assumptions.
+
+For positive equilibrium welfare $W(a)=\sum_iU_i(a)$, we define
+\begin{equation}\operatorname{PoA}_{F}=\frac{\max_{a\text{ feasible}}W(a)}{\min_{a\in\operatorname{FNE}}W(a)}.\end{equation}
+The main study instead evaluates $\widehat I=W^*/W(\hat a^{FNE})$ for its attained equilibrium. 
+
+The attained-equilibrium ratio need not equal worst-case PoA. Only the separately enumerated reduced games identify the minimum equilibrium welfare in the denominator.
+
+\section{EXECUTED EXPERIMENTS AND RESULTS}
+\subsection{Protocol, Metrics, and Reproducibility}
+Table~\ref{tab:params} lists the experiment parameters.
+
+Five fixed seeds determine alarm identities and feasible initial allocations at each of three network sizes. Four policies yield 60 principal runs; E2 and E3 add 100 and 60 policy runs, including shared configurations counted in both designs but not as independent evidence. Five extra 500-device consensus runs force a gateway failure in round 2. Recorded control messages traverse a real local AMQTT broker over TCP/paho-mqtt; Mosquitto Docker Compose configuration is provided for reproduction.
+
+% =====================================================
+% TABLE II - EXPERIMENTAL PARAMETERS
+% Professional IEEE colored table
+% =====================================================
+
+\par\medskip
+\noindent
+\begin{minipage}{\columnwidth}
+
+\centering
+
+\captionof{table}{
+Main Model and Experimental
+Execution Assumptions
+}
+\label{tab:params}
+
+\begingroup
+\footnotesize
+
+% Table spacing
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.30}
+
+\begin{tabularx}{\linewidth}{
+@{}
+>{\raggedright\arraybackslash}X
+>{\raggedright\arraybackslash}p{.40\linewidth}
+@{}
+}
+
+% ------------ HEADER ------------
+
+\rowcolor{MQTTHeader}
+
+\textcolor{white}{\textbf{Parameter}} &
+\textcolor{white}{\textbf{Value}} \\
+
+\midrule
+
+% ------------ ROW 1 ------------
+
+\rowcolor{MQTTStripe}
+Devices; random seeds
+& 100, 500, 1,000;
+11, 22, 33, 44, 55 \\
+
+% ------------ ROW 2 ------------
+
+Channels; spreading factors
+& 3; SF7--SF12 \\
+
+% ------------ ROW 3 ------------
+
+\rowcolor{MQTTStripe}
+PHY bytes; bandwidth; coding
+& 33; 125 kHz; 4/5 \\
+
+% ------------ ROW 4 ------------
+
+Packet period; terminal budget
+& 240 s; 1\% \\
+
+% ------------ ROW 5 ------------
+
+\rowcolor{MQTTStripe}
+Critical fraction; weights
+& 20\%; alarm 5,
+telemetry 1 \\
+
+% ------------ ROW 6 ------------
+
+Electrical TX power; energy cost
+& 0.1 W; 0.25 utility/J \\
+
+% ------------ ROW 7 ------------
+
+\rowcolor{MQTTStripe}
+Administrative quota; load cap
+& 32 packets/resource;
+0.35 \\
+
+% ------------ ROW 8 ------------
+
+Gateways; single-gateway $q_g$
+& 3; 0.85 (assumed) \\
+
+% ------------ ROW 9 ------------
+
+\rowcolor{MQTTStripe}
+Changed commands per round
+& At most 16
+for consensus \\
+
+% ------------ ROW 10 ------------
+
+Consensus tolerance; safety limit
+& 0.04 devices;
+160 rounds \\
+
+\bottomrule
+
+\end{tabularx}
+
+\endgroup
+
+\end{minipage}
+\par\medskip
+
+
+
+Selfish selects a solo-preferred SF and seeded channel, deferring rejected devices; Nash adapts seeded feasible allocations, consensus restricts configuration changes, and centralized MILP solves the aggregate optimum. These are distinct protocols, not four iterative solvers.
+
+Global PDR averages modeled expected reception across all offered devices, counting deferrals as zero; critical PDR covers alarms only. Energy per received packet divides expected active TX energy by successful receptions, excluding RX, idle, CPU, MQTT, and negotiation consumption. Jain fairness~\cite{jain1984} uses nonnegative device reception shares, including deferred zeros, rather than possibly signed utilities. Decision rounds and gateway gossip iterations are reported separately.
+
+JSON/MQTT traces record allocations, hashes, seeds, and convergence certificates. Tests cover airtime, feasibility, weighted potential, small-game MILP checks, and trace/schema consistency.
+
+\subsection{Density and Allocation Policies}
+
+
+% ================================================
+% FIGURE - GLOBAL AND CRITICAL PDR
+% ================================================
+
+\begin{strip}
+\centering
+
+\begin{minipage}[c]{0.48\textwidth}
+    \centering
+    \includegraphics[
+        width=\linewidth,
+        keepaspectratio
+    ]{figures/density_pdr.pdf}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.48\textwidth}
+    \centering
+    \includegraphics[
+        width=\linewidth,
+        keepaspectratio
+    ]{figures/critical_pdr.pdf}
+\end{minipage}
+
+\captionof{figure}{
+Evaluated analytical simulations:
+global expected packet delivery (left)
+and critical-message expected packet
+delivery (right) versus network density.
+Error bars indicate one sample standard
+deviation from five fixed seeds.
+}
+
+\label{fig:density}
+
+\end{strip}
+
+
+\input{results_table.tex}
+
+At 1,000 devices, Selfish has mean global PDR \SelfishPDR{}, compared with \NashPDR{} for feasible best responses and \CentralPDR{} for MILP. Both analytical collisions and admission deferral affect these values; deferred devices have zero reception and no modeled TX energy.
+
+With 18 resources and an administrative quota of 32, at most 576 devices can be admitted. At saturation, replacing an admitted telemetry device with a deferred alarm can raise weighted welfare, yet no feasible unilateral improvement or gateway load agreement necessarily performs that swap. Thus consensus alone need not ensure priority admission or social optimality.
+
+At lower densities, optimizing weighted reception minus energy can slightly lower unweighted PDR, as implied by Eq.~\eqref{eq:utility}. We therefore report class-wise PDR, welfare, energy, and fairness rather than a single global PDR curve.
+
+\subsection{Convergence and a Gateway Failure}
+% =====================================================
+% FIGURE - CONVERGENCE AND ENERGY/FAIRNESS
+% =====================================================
+
+\begin{strip}
+\centering
+
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/convergence.pdf}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/energy_fairness.pdf}
+\end{minipage}
+
+\captionof{figure}{
+Evaluated simulations. Left: decision-round convergence
+across best responses, consensus, and 500-device
+gateway-failure recovery. Right: expected TX joules per
+received packet and Jain reception fairness at 1,000 devices.
+These metrics omit MQTT and radio downlink energy.
+}
+\label{fig:convergence}
+
+\end{strip}
+
+
+All recorded Nash and consensus runs converge with explicit feasible-equilibrium certificates. At 500 devices, consensus averages \ConsensusRounds{} decision rounds versus \NashRounds{} for unrestricted Nash; the 16-command budget and extra scans contribute to this difference, which is not radio downlink airtime.
+
+In five crash experiments, the broker publishes offline LWT after socket loss. The remaining two gateways redistribute observations, restart averaging, and certify counts. Recovery averages \FailureRounds{} decision rounds and \FailureMix{} gossip iterations. The two-node rule mixes rapidly, while $q$ also changes with gateway redundancy; final modeled global PDR is \FailurePDR{}. Actual MQTT failure notification is thus combined with simulated reception change. Loopback wall-clock detection times do not estimate field-network latency; an unrepaired partition is outside the recovery model.
+
+\subsection{Social Inefficiency and Exact Small-Game Evidence}
+
+At 1,000 devices, the certified MILP optimum yields an observed social-welfare ratio \LargeRatio{} relative to the attained equilibrium. This is not worst-case PoA, since large-network equilibria were not exhaustively enumerated.
+
+In a four-device, four-resource reduced game, enumeration of 625 profiles (including deferral) yields $\operatorname{PoA}_{F}=1$. A second game has six devices (two alarms), two channels, SF7, and capacity two per resource. Its \SmallProfiles{} profiles contain \SmallEquilibria{} feasible equilibria; the minimum equilibrium welfare \SmallWorst{} and optimum \SmallOptimum{} give $\operatorname{PoA}_{F}=\ExactPoA$. A saturated allocation can block unilateral admission but permit a welfare-improving coordinated exchange. This is evidence for the constrained small game, not a worst-case guarantee for a physical 1,000-device deployment.
+
+\subsection{Sensitivity Experiment E2: Critical-Device Proportion}
+E2 holds the analytical per-resource packet budget at 32, varies critical-device prevalence across 10--50\%, and compares feasible Nash with the same certified aggregate MILP at $N\in\{500,1000\}$. Each configuration uses seeds 11, 22, 33, 44 and 55 with matched class counts. For seed $s$, the relative welfare gain is $g_s=100(W_{\mathrm{MILP},s}-W_{\mathrm{Nash},s})/W_{\mathrm{Nash},s}$; tables report the mean and sample standard deviation of the five \emph{individual ratios}, not the ratio of means.
+\begin{strip}
+\centering
+\captionof{table}{E2: mean weighted utility ($W$), relative MILP gain $g\pm\mathrm{SD}$ (percent), and critical-class PDR ($P_c$, percent). Five paired seeds per configuration, fixed budget 32.}
+\label{tab:e2}
+\begingroup\footnotesize\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}rrrrrrr@{}}\toprule
+$N$ & Critical (\%) & $W_N$ & $W_M$ & $g\pm\mathrm{SD}$ (\%) & $P_{c,N}$ & $P_{c,M}$\\\midrule
+500 & 10 & 633.5 & 646.1 & 2.00 $\pm$ 0.38 & 91.51 & 97.83 \\
+500 & 20 & 818.0 & 841.5 & 2.88 $\pm$ 0.33 & 91.88 & 97.77 \\
+500 & 30 & 1001.0 & 1034.1 & 3.31 $\pm$ 0.12 & 91.76 & 97.27 \\
+500 & 40 & 1180.3 & 1225.8 & 3.85 $\pm$ 0.21 & 91.23 & 96.91 \\
+500 & 50 & 1362.8 & 1412.8 & 3.67 $\pm$ 0.25 & 91.23 & 96.23 \\
+1000 & 10 & 688.9 & 877.5 & 27.43 $\pm$ 3.27 & 50.63 & 97.77 \\
+1000 & 20 & 892.7 & 1261.7 & 41.34 $\pm$ 1.47 & 50.79 & 96.91 \\
+1000 & 30 & 1056.3 & 1633.4 & 54.72 $\pm$ 4.04 & 47.49 & 95.58 \\
+1000 & 40 & 1267.2 & 1980.8 & 56.32 $\pm$ 1.13 & 48.80 & 93.40 \\
+1000 & 50 & 1466.8 & 2283.3 & 55.68 $\pm$ 1.89 & 49.02 & 90.07 \\
+\bottomrule\end{tabular}\endgroup
+\par\smallskip
+
+\centering
+\begin{minipage}{\textwidth}\centering
+\begin{minipage}{.485\textwidth}\includegraphics[width=\linewidth,height=.20\textheight,keepaspectratio]{figures/E2_utility_gain.pdf}\end{minipage}\hfill
+\begin{minipage}{.485\textwidth}\includegraphics[width=\linewidth,height=.20\textheight,keepaspectratio]{figures/E2_critical_PDR.pdf}\end{minipage}
+\captionof{figure}{E2: MILP-over-Nash welfare gain versus critical-device share (left; bars: sample SD over five seeds), and critical-device expected PDR at $N=1000$ (right). Both plots summarize the five-seed experiments at the stated settings.}\label{fig:e2}
+\end{minipage}
+\end{strip}
+
+At 500 devices the mean gain is only 2.00--3.85\%. At 1,000 devices it reaches 56.32\% with 40\% critical terminals, then slightly decreases to 55.68\% at 50\%. At 50\% criticality and $N=1000$, the critical PDR under MILP is 90.07\% versus 49.02\% for Nash; the \emph{telemetry} PDR falls to approximately 7.99\% under MILP versus 50.04\% under Nash. This is a severe class-service trade-off, not a global reliability improvement. Figure~\ref{fig:e2} shows the gain and the conditional class-PDR trend.
+
+\subsection{Sensitivity Experiment E3: Per-Resource Packet Budget}
+
+E3 fixes critical prevalence at 20\% and varies the administrative quota among 8, 16, and 32 packets/resource/period for the same sizes and five paired seeds. This is an analytical admission quota, not a measured LoRaWAN demodulation limit. Its 20\%-critical, quota-32 configurations overlap E2; they appear in both campaign designs but do not constitute independent evidence.
+
+\begin{strip}
+\centering
+\captionof{table}{E3: same measures as Table~\ref{tab:e2}, with 20\% critical devices; quota $K$ in packets/resource/period. Five paired seeds per configuration.}
+\label{tab:e3}
+\begingroup\footnotesize\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}rrrrrrr@{}}\toprule
+$N$ & $K$ & $W_N$ & $W_M$ & $g\pm\mathrm{SD}$ (\%) & $P_{c,N}$ & $P_{c,M}$\\\midrule
+500 & 8 & 239.3 & 529.1 & 124.37 $\pm$ 31.40 & 25.74 & 98.19 \\
+500 & 16 & 473.5 & 655.3 & 38.44 $\pm$ 2.78 & 52.87 & 98.32 \\
+500 & 32 & 818.0 & 841.5 & 2.88 $\pm$ 0.33 & 91.88 & 97.77 \\
+1000 & 8 & 251.1 & 690.4 & 175.67 $\pm$ 15.13 & 14.34 & 69.26 \\
+1000 & 16 & 486.7 & 1034.4 & 112.69 $\pm$ 6.07 & 28.08 & 96.55 \\
+1000 & 32 & 892.7 & 1261.7 & 41.34 $\pm$ 1.47 & 50.79 & 96.91 \\
+\bottomrule\end{tabular}\endgroup
+\par\smallskip
+
+\centering
+\begin{minipage}{\textwidth}\centering
+\begin{minipage}{.485\textwidth}\includegraphics[width=\linewidth,height=.20\textheight,keepaspectratio]{figures/E3_utility_gain.pdf}\end{minipage}\hfill
+\begin{minipage}{.485\textwidth}\includegraphics[width=\linewidth,height=.20\textheight,keepaspectratio]{figures/E3_critical_PDR.pdf}\end{minipage}
+\captionof{figure}{E3: MILP-over-Nash weighted-utility gain versus packet quota (left; bars: sample SD) and critical-class PDR at $N=1000$ (right). Values summarize paired simulations and represent analytical, rather than physical-radio, reception estimates.}\label{fig:e3}
+\end{minipage}
+\end{strip}
+
+With $N=1000$ and $K=8$, mean relative utility gain is $175.67\%$ (sample SD: $15.13$ percentage points), while critical PDR is 69.26\% under MILP versus 14.34\% under Nash. At $K=16$, the gain decreases to $112.69\pm6.07$\%, and at $K=32$ to $41.34\pm1.47$\%. The effect is stronger under scarcity and should not be interpreted as MILP recovering all deferred packets. In the $N=1000$, $K=8$ configuration, both policies admit the same 144 devices, reallocating the limited slots differently. Admission constraints determine the global service ceiling, while the objective changes \emph{which} class receives it.
+
+\subsection{Research-Gap Assessment and Replication Scope}
+E2/E3 quantify modeled welfare sensitivity to class mix and capacity, exposing possible telemetry starvation but demonstrating neither field reliability nor improved runtime or consensus guarantees. Their 160 runs form 80 matched-seed comparisons; overlapping E2/E3 configurations are not independent. CSV means and standard deviations agree with 160 run-level JSON records across six checked metrics. Five seeds limit statistical generalization.
+
+\section{DISCUSSION}
+\subsection{Interpretation and Threats to Validity}
+
+Five seeds vary critical-device identities and initialization under fixed homogeneous coverage, not radio propagation. The 32-packet administrative quota can bottleneck admission even at modest low-SF airtime. E2/E3 vary only quota and class mix, not packet period, coverage, or collision assumptions; absolute PDR should therefore not be extrapolated to unrestricted field deployments.
+
+The independent three-gateway model excludes correlated interference, capture, cross-SF effects, ADR, confirmed uplinks, retransmissions, and realistic downlink constraints; regional duty restrictions are simplified. This prototype does not certify physical LoRaWAN performance.
+
+\subsection{Scale, Faults, and Adversarial Behavior}
+The baseline scans $N$ devices, and one best-response evaluation inspects $|\R|$ actions. A complete decision pass is therefore $O(N|\R|)$, neglecting message handling. Gateway averaging communicates $G$ vectors of length $|\R|$ per mixing iteration. MQTT fan-out and the serial commit guard can constitute bottlenecks. Multiplexing logical devices avoids 1,000 network threads, but this implies the experiments do not evaluate independent-device session scalability.
+
+The exact aggregate MILP requires two interchangeable device classes and homogeneous eligibility. Heterogeneous coverage or traffic periods require a revised integer model and may invalidate the present potential; unequal device airtime or individual fading also require a new equilibrium proof. Unsupported configurations are rejected.
+
+Spoofing, outdated estimates, and Byzantine reports remain threats. TLS, per-topic ACLs, deduplication, and cross-gateway checks are future protections; only repaired gateway crash failure was tested.
+
+\section{CODE AND DATA AVAILABILITY}
+% Lien GitHub et reproductibilité
+
+\noindent\textbf{Code and Data Availability.}
+The Python simulator, OWL knowledge base,
+MQTT configuration, experimental results,
+and reproduction instructions are available
+in the project repository:
+\url{https://github.com/Manalsid21/LoRaWAN_Project.git}.
+
+
+\section{CONCLUSION AND PERSPECTIVES}
+Our reproducible utility-based LoRaWAN prototype combines OWL, real MQTT control, coupled capacity constraints, gateway consensus, and four allocation policies. Simulations demonstrate the density and convergence behavior of the analytical model and show that agreement on resource occupancy alone neither ensures priority admission nor maximizes social welfare. E2/E3 find stronger relative MILP gains under scarce capacity; critical-reception improvements can coincide with severe telemetry losses and nearly unchanged global PDR.
+
+The weighted-potential property justifies termination of strict feasible improvements under fixed assumptions. Aggregated MILP certification and small-game enumeration distinguish the social optimum, an attained equilibrium, and the worst feasible equilibrium. Future work includes calibrated packet-level radio models, heterogeneous coverage, downlink accounting, cooperative swaps, and multi-agent reinforcement learning compared against these baselines.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

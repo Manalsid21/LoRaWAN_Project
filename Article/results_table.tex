@@ -1,0 +1,105 @@
+
+% =====================================================
+% TABLE III - EXPERIMENTAL SIMULATION RESULTS
+% =====================================================
+
+\begin{strip}
+\centering
+
+\captionof{table}{
+Executed analytical simulation results, means
+over five seeds. PDR includes deferred offered
+traffic. The central objective is weighted
+utility, not raw PDR. Complete SD and confidence
+intervals are in summary.csv.
+}
+\label{tab:results}
+
+\begingroup
+\footnotesize
+
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.30}
+
+\begin{tabularx}{\textwidth}{
+@{}
+r
+>{\raggedright\arraybackslash}p{.17\textwidth}
+*{6}{>{\centering\arraybackslash}X}
+@{}
+}
+
+% ================= HEADER =================
+
+\toprule
+\rowcolor{MQTTHeader}
+
+\textcolor{white}{\textbf{$N$}} &
+\textcolor{white}{\textbf{Policy}} &
+\textcolor{white}{\textbf{\shortstack{Global\\PDR}}} &
+\textcolor{white}{\textbf{\shortstack{Alarm\\PDR}}} &
+\textcolor{white}{\textbf{\shortstack{TX J /\\recv.}}} &
+\textcolor{white}{\textbf{Welfare}} &
+\textcolor{white}{\textbf{Jain}} &
+\textcolor{white}{\textbf{Rounds}} \\
+
+\midrule
+
+% =============== 100 DEVICES ===============
+
+\rowcolor{MQTTStripe}
+100 & Uncoordinated
+& 0.906 & 0.852 & 0.0073 & 158.61 & 0.926 & 0.0 \\
+
+100 & Feasible Nash
+& 0.988 & 0.992 & 0.0159 & 177.81 & 1.000 & 5.2 \\
+
+\rowcolor{MQTTStripe}
+100 & Consensus
+& 0.988 & 0.992 & 0.0159 & 177.81 & 1.000 & 8.4 \\
+
+100 & Social optimum
+& 0.988 & 0.995 & 0.0192 & 177.87 & 1.000 & 1.0 \\
+
+\midrule
+
+% =============== 500 DEVICES ===============
+
+\rowcolor{MQTTStripe}
+500 & Uncoordinated
+& 0.188 & 0.178 & 0.0074 & 164.96 & 0.192 & 0.0 \\
+
+500 & Feasible Nash
+& 0.913 & 0.919 & 0.0510 & 817.99 & 0.996 & 5.0 \\
+
+\rowcolor{MQTTStripe}
+500 & Consensus
+& 0.913 & 0.919 & 0.0510 & 817.99 & 0.996 & 11.2 \\
+
+500 & Social optimum
+& 0.913 & 0.978 & 0.0512 & 841.53 & 0.996 & 1.0 \\
+
+\midrule
+
+% =============== 1000 DEVICES ===============
+
+\rowcolor{MQTTStripe}
+1000 & Uncoordinated
+& 0.094 & 0.096 & 0.0074 & 170.44 & 0.096 & 0.0 \\
+
+1000 & Feasible Nash
+& 0.495 & 0.508 & 0.0718 & 892.73 & 0.564 & 1.0 \\
+
+\rowcolor{MQTTStripe}
+1000 & Consensus
+& 0.495 & 0.508 & 0.0718 & 892.73 & 0.564 & 1.0 \\
+
+1000 & Social optimum
+& 0.495 & 0.969 & 0.0718 & 1261.72 & 0.564 & 1.0 \\
+
+\bottomrule
+
+\end{tabularx}
+
+\endgroup
+\end{strip}
