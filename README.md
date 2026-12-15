@@ -31,7 +31,6 @@ Le dépôt est organisé autour de plusieurs composants regroupant l'implémenta
 |---|---|
 | `Article/` | Article scientifique au format IEEE, sources LaTeX et références bibliographiques. |
 | `les diagrams/` | Diagrammes de conception et de modélisation du système. |
-| `LoRaWAN_SMA/` | Première implémentation du projet SMA LoRaWAN et ses ressources associées. |
 | `SMA_LoRaWAN_Project/` | Projet principal : implémentation des agents, modèle radio, stratégies de décision, communication MQTT et environnement de simulation. |
 | `SMA_LoRaWAN_Project/src/` | Code source du modèle multi-agent, des agents et des stratégies. |
 | `SMA_LoRaWAN_Project/broker/` | Composants liés au broker de communication. |
