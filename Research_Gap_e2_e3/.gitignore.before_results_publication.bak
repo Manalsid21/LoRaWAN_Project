@@ -1,0 +1,19 @@
+# Environnement personnel
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.idea/
+.vscode/
+.env
+.env.*
+*.pem
+*.key
+# Résultats potentiellement massifs, à publier uniquement après vérification
+experiments/e2_e3/results/
+experiments/e2_e3/results_*/
+# Fichiers temporaires
+*.log
+*.tmp
+.DS_Store

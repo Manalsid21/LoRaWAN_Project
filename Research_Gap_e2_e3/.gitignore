@@ -1,0 +1,21 @@
+# Environnement personnel
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.idea/
+.vscode/
+.env
+.env.*
+*.pem
+*.key
+# Résultats potentiellement massifs, à publier uniquement après vérification
+# Résultats E2/E3 autorisés dans Git.
+# Les journaux mqtt.jsonl restent exclus
+# par le .gitignore principal.
+experiments/e2_e3/results_*/
+# Fichiers temporaires
+*.log
+*.tmp
+.DS_Store

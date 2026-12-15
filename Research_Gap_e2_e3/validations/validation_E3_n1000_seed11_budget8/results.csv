@@ -1,0 +1,3 @@
+experiment,n,seed,critical_fraction,critical_count,packet_budget,strategy,pdr,pdr_critical,pdr_telemetry,admitted,utility_total,jain_pdr,energy_per_received_j,rounds,equilibrium_verified,mqtt_published_main_client
+E3,1000,11,0.2,200,8,nash,0.1385273377209445,0.14994288655425225,0.13567345051261756,144,256.26013016434626,0.1438226672760006,0.0641466684207884,1,True,7003
+E3,1000,11,0.2,200,8,centralized,0.1385273377209445,0.6926366886047225,0.0,144,690.4151718047225,0.1438226672760006,0.0641466684207884,1,,5003

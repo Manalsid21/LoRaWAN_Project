@@ -1,0 +1,310 @@
+{
+  "rounds": 1,
+  "converged": true,
+  "moves": 10,
+  "history": [
+    {
+      "pdr": 0.9960278429511238,
+      "pdr_critical": 0.996625,
+      "pdr_telemetry": 0.9958785536889048,
+      "energy_per_received_j": 0.009080549368180486,
+      "utility_total": 17.91066722951124,
+      "jain_pdr": 0.9999997843838887,
+      "active": 10,
+      "max_load": 0.0008992,
+      "potential": 9.945998115789207
+    }
+  ],
+  "consensus_iterations": 0,
+  "optimizer": {
+    "optimal_utility": 17.910667229511237,
+    "optimality_gap": 0.0,
+    "solver_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "solve_seconds": 0.015724905002571177,
+    "configurations": [
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        3
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0
+      ],
+      [
+        5,
+        0,
+        0
+      ],
+      [
+        5,
+        0,
+        0
+      ],
+      [
+        5,
+        0,
+        0
+      ]
+    ],
+    "sfs": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "variables": 162
+  },
+  "n": 10,
+  "seed": 11,
+  "strategy": "centralized",
+  "params": {
+    "channels": 3,
+    "sf_min": 7,
+    "sf_max": 12,
+    "period_s": 240.0,
+    "phy_payload_bytes": 33,
+    "bandwidth_hz": 125000,
+    "tx_power_w": 0.1,
+    "energy_coefficient": 0.25,
+    "duty_cycle": 0.01,
+    "max_load": 0.35,
+    "packet_budget": 32,
+    "gateways": 3,
+    "gateway_reception": 0.85,
+    "control_budget": 16,
+    "max_rounds": 160,
+    "consensus_tol": 0.04
+  },
+  "metrics": {
+    "pdr": 0.9960278429511238,
+    "pdr_critical": 0.996625,
+    "pdr_telemetry": 0.9958785536889048,
+    "energy_per_received_j": 0.009080549368180486,
+    "utility_total": 17.91066722951124,
+    "jain_pdr": 0.9999997843838887,
+    "active": 10,
+    "max_load": 0.0008992,
+    "potential": 9.945998115789207
+  },
+  "allocation": [
+    1,
+    13,
+    12,
+    12,
+    12,
+    6,
+    6,
+    0,
+    0,
+    7
+  ],
+  "weights": [
+    1.0,
+    5.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    5.0
+  ],
+  "resources": [
+    [
+      0,
+      7
+    ],
+    [
+      0,
+      8
+    ],
+    [
+      0,
+      9
+    ],
+    [
+      0,
+      10
+    ],
+    [
+      0,
+      11
+    ],
+    [
+      0,
+      12
+    ],
+    [
+      1,
+      7
+    ],
+    [
+      1,
+      8
+    ],
+    [
+      1,
+      9
+    ],
+    [
+      1,
+      10
+    ],
+    [
+      1,
+      11
+    ],
+    [
+      1,
+      12
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      2,
+      8
+    ],
+    [
+      2,
+      9
+    ],
+    [
+      2,
+      10
+    ],
+    [
+      2,
+      11
+    ],
+    [
+      2,
+      12
+    ]
+  ],
+  "capacity": [
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32
+  ],
+  "airtime_s": [
+    0.071936,
+    0.133632,
+    0.24678399999999998,
+    0.45260799999999995,
+    0.9871359999999999,
+    1.8104319999999998,
+    0.071936,
+    0.133632,
+    0.24678399999999998,
+    0.45260799999999995,
+    0.9871359999999999,
+    1.8104319999999998,
+    0.071936,
+    0.133632,
+    0.24678399999999998,
+    0.45260799999999995,
+    0.9871359999999999,
+    1.8104319999999998
+  ],
+  "wall_seconds": 0.10868477199983317,
+  "transport": "real MQTT 3.1.1 over TCP",
+  "radio": "analytical simulated expectations, not measured packets",
+  "mqtt_published": 53,
+  "mqtt_received": 71,
+  "mqtt_errors": [],
+  "external_experiment": {
+    "name": "E3",
+    "critical_fraction": 0.2,
+    "packet_budget": 32,
+    "critical_count": 2,
+    "project_hash": "b6abdd66f39853cb5c19c7739656edac45c013b8718983304d8418c9d45e9597",
+    "executed_without_source_edits": true
+  }
+}

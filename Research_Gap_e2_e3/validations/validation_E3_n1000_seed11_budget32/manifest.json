@@ -1,0 +1,32 @@
+{
+  "experiment": "E3",
+  "original_project": "/home/yasmine/projets_sma/SMA_LoRaWAN_E2_E3_V1",
+  "original_hash_before": "b6abdd66f39853cb5c19c7739656edac45c013b8718983304d8418c9d45e9597",
+  "original_hash_after": "b6abdd66f39853cb5c19c7739656edac45c013b8718983304d8418c9d45e9597",
+  "original_unchanged": true,
+  "runs_completed": 2,
+  "error": null,
+  "limitations": "Analytical radio; existing Nash/MILP algorithms; actual MQTT; no E6 claim.",
+  "params": {
+    "project": "/home/yasmine/projets_sma/SMA_LoRaWAN_E2_E3_V1",
+    "experiment": "E3",
+    "sizes": [
+      1000
+    ],
+    "seeds": [
+      11
+    ],
+    "fractions": [
+      0.2
+    ],
+    "budgets": [
+      32
+    ],
+    "strategies": [
+      "nash",
+      "centralized"
+    ],
+    "port": 18883,
+    "output": "/home/yasmine/projets_sma/validation_E3_n1000_seed11_budget32"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "description": "Empreintes SHA-256 des fichiers du code source exportés depuis Projet SMA(2).zip / Projet_LoRaWAN_Livrables.zip ; référence immuable",
+  "original_archive": "Projet SMA(2).zip, inside Projet_LoRaWAN_Livrables.zip",
+  "files": [
+    {
+      "path": "broker/acl.example",
+      "sha256": "42b57fe68a8099394ea68a14789d67ce53b1eb1314936d757665da65f44c23db"
+    },
+    {
+      "path": "broker/mosquitto.conf",
+      "sha256": "5d22a1c86ee796595a14304fe78ab4a29bcab6f5b66213e71fa2fb0c58d882bb"
+    },
+    {
+      "path": "compose.yaml",
+      "sha256": "7c9132a01be380328529bf760dc8610d8b607ab59dd868b1274b335b75b85bbe"
+    },
+    {
+      "path": "configs/experiment.json",
+      "sha256": "55171842897298899b33b33818cbcb031c69414f19900029b4b9e48a6c3c7067"
+    },
+    {
+      "path": "knowledge/lorawan.owl",
+      "sha256": "cb94bb76915f798c16b68a08622d53b4273bd460a0cee98171eec39a34b2230b"
+    },
+    {
+      "path": "knowledge/README.md",
+      "sha256": "b1aeade84a501530d2baf742468a1dd7f093e818ecdb1a47e853d087388b79e0"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "e0599a166de9f85301b784e09dcad4479c343a6d5f24c38f81e58e88a9e178c4"
+    },
+    {
+      "path": "scripts/broker.py",
+      "sha256": "ff979610c4663754159ebcdcf67b015a33bf23c2e061aa3003e04be41b726375"
+    },
+    {
+      "path": "src/lorawan_sma/agents.py",
+      "sha256": "1152a493f4d2e4f7ca9a54675e1ae19a673b7758a87e76bcdd7e6dee128de33d"
+    },
+    {
+      "path": "src/lorawan_sma/knowledge.py",
+      "sha256": "7d311a6b94f8ba6e901875fd5bed834029350d647fc53b0fc99ee7b4cb60eeda"
+    },
+    {
+      "path": "src/lorawan_sma/messaging.py",
+      "sha256": "fc109948eab3875ce9bc7dc04329b9a8cdc31c1492b3e4a48eb0078a25579392"
+    },
+    {
+      "path": "src/lorawan_sma/radio.py",
+      "sha256": "325711733b374569bb0f3ce47effde8e3dbd192281f2473c77586973316073e0"
+    },
+    {
+      "path": "src/lorawan_sma/runtime.py",
+      "sha256": "1f37f9032a0b46e0346990bc2b8e94136494d43f7ee726ae5eccb195134264a6"
+    },
+    {
+      "path": "src/lorawan_sma/strategies.py",
+      "sha256": "1cd0047e3680422adc471ab053152cd2bc4b117c9f71d8335882c959e5959f2a"
+    },
+    {
+      "path": "src/lorawan_sma/__init__.py",
+      "sha256": "6755e525b8ea5373777cd21f2ac331cc03338246a6df7dac06355b5393ce2a7a"
+    },
+    {
+      "path": "tests/test_model.py",
+      "sha256": "6e10fe111eea99680cd2045613840790ca73cbc8acf30f8d056ecf0dc2e79819"
+    }
+  ]
+}
