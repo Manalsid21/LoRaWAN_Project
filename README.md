@@ -28,13 +28,11 @@ La réception radio reste représentée par un modèle analytique simplifié. Le
 Le projet est organisé autour des éléments suivants :
 
 - `article/` : article scientifique au format IEEE, sources LaTeX et références bibliographiques.
-- `design/` : dossier de conception, diagrammes UML, spécification MQTT et schéma JSON.
 - `src/lorawan_sma/` : implémentation des agents, du modèle radio, des stratégies, du système de communication et de l’environnement de simulation.
 - `knowledge/` : ontologie OWL et documentation de la base de connaissances.
 - `scripts/` : scripts d’exécution des expériences, de génération des figures et de vérification des résultats.
 - `tests/` : tests unitaires du modèle.
 - `results/` : résultats des simulations, traces MQTT, métriques et figures.
-- `slides/` : présentation et supports de soutenance.
 - `requirements.txt` : dépendances Python.
 - `compose.yaml` : configuration du broker MQTT avec Docker Compose.
 
