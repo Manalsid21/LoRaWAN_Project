@@ -25,16 +25,45 @@ La réception radio reste représentée par un modèle analytique simplifié. Le
 
 ## 3. Architecture du projet
 
-Le projet est organisé autour des éléments suivants :
+Le dépôt est organisé autour de plusieurs composants regroupant l'implémentation du projet SMA LoRaWAN, les campagnes expérimentales complémentaires et les documents scientifiques associés.
 
-- `article/` : article scientifique au format IEEE, sources LaTeX et références bibliographiques.
-- `SMA_LoRaWAN_Project` : implémentation des agents, du modèle radio, des stratégies, du système de communication et de l’environnement de simulation.
-- `knowledge/` : ontologie OWL et documentation de la base de connaissances.
-- `scripts/` : scripts d’exécution des expériences, de génération des figures et de vérification des résultats.
-- `tests/` : tests unitaires du modèle.
-- `results/` : résultats des simulations, traces MQTT, métriques et figures.
-- `requirements.txt` : dépendances Python.
-- `compose.yaml` : configuration du broker MQTT avec Docker Compose.
+| Répertoire ou fichier | Rôle |
+|---|---|
+| `Article/` | Article scientifique au format IEEE, sources LaTeX et références bibliographiques. |
+| `les diagrams/` | Diagrammes de conception et de modélisation du système. |
+| `LoRaWAN_SMA/` | Première implémentation du projet SMA LoRaWAN et ses ressources associées. |
+| `SMA_LoRaWAN_Project/` | Projet principal : implémentation des agents, modèle radio, stratégies de décision, communication MQTT et environnement de simulation. |
+| `SMA_LoRaWAN_Project/src/` | Code source du modèle multi-agent, des agents et des stratégies. |
+| `SMA_LoRaWAN_Project/broker/` | Composants liés au broker de communication. |
+| `SMA_LoRaWAN_Project/configs/` | Fichiers de configuration du projet. |
+| `SMA_LoRaWAN_Project/knowledge/` | Ontologie OWL et ressources de la base de connaissances. |
+| `SMA_LoRaWAN_Project/scripts/` | Scripts d'exécution, de génération et de vérification. |
+| `SMA_LoRaWAN_Project/tests/` | Tests unitaires et vérification du fonctionnement du modèle. |
+| `SMA_LoRaWAN_Project/results/` | Résultats des simulations, métriques, traces et figures générées. |
+| `SMA_LoRaWAN_Project/requirements.txt` | Dépendances Python du projet principal. |
+| `SMA_LoRaWAN_Project/compose.yaml` | Configuration Docker Compose pour les services associés au projet. |
+| `Research_Gap_e2_e3/` | Campagnes expérimentales complémentaires consacrées à l'étude de sensibilité E2 et E3. |
+| `Research_Gap_e2_e3/src/lorawan_sma/` | Modèle radio, agents, stratégies et exécution des simulations. |
+| `Research_Gap_e2_e3/experiments/e2_e3/` | Scripts et paramètres des expériences E2 et E3. |
+| `Research_Gap_e2_e3/knowledge/` | Ontologie OWL contenant les paramètres applicatifs et les règles de couverture. |
+| `Research_Gap_e2_e3/scripts/` | Scripts du broker MQTT et de vérification du code de référence. |
+| `Research_Gap_e2_e3/baseline_archive/` | Archives des résultats antérieurs et manifeste de référence. |
+| `Research_Gap_e2_e3/tests/` | Tests unitaires du modèle. |
+| `Research_Gap_e2_e3/requirements.txt` | Dépendances Python nécessaires aux campagnes expérimentales. |
+| `README.md` | Documentation générale et présentation de l'organisation du dépôt. |
+
+### Campagnes expérimentales complémentaires : E2 et E3
+
+Le répertoire `Research_Gap_e2_e3/` regroupe deux études complémentaires :
+
+- **E2 — Priorités applicatives :** étude de l'influence de la proportion de capteurs critiques sur les allocations des stratégies Nash et MILP (Centralized).
+- **E3 — Saturation :** étude de l'influence du budget de capacité des ressources radio sur les performances et l'admission des capteurs.
+
+Ces expériences reposent sur le modèle radio analytique et les stratégies de décision du projet de référence. Chaque campagne dispose de ses propres paramètres, scripts d'exécution et répertoires de résultats.
+
+Les résultats sont organisés séparément pour E2 et E3 et comprennent notamment les indicateurs expérimentaux (`results.csv`), les sorties détaillées (`raw/`), les paramètres d'exécution (`manifest.json`) et les journaux du broker MQTT (`broker.log`).
+
+Les expériences utilisent Python 3.12 et peuvent être exécutées dans un environnement Linux compatible, notamment Ubuntu 24.04 sous WSL2.
 
 ## 4. Prérequis
 
