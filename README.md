@@ -28,7 +28,7 @@ La réception radio reste représentée par un modèle analytique simplifié. Le
 Le projet est organisé autour des éléments suivants :
 
 - `article/` : article scientifique au format IEEE, sources LaTeX et références bibliographiques.
-- `src/lorawan_sma/` : implémentation des agents, du modèle radio, des stratégies, du système de communication et de l’environnement de simulation.
+- `SMA_LoRaWAN_Project` : implémentation des agents, du modèle radio, des stratégies, du système de communication et de l’environnement de simulation.
 - `knowledge/` : ontologie OWL et documentation de la base de connaissances.
 - `scripts/` : scripts d’exécution des expériences, de génération des figures et de vérification des résultats.
 - `tests/` : tests unitaires du modèle.
