@@ -1,5 +1,0 @@
-MQTT broker listening on 127.0.0.1:18883
-BrokerProtocolHandler Unhandled exception in reader coro: ConnectionAbortedError(10053, 'Une connexion établie a été abandonnée par un logiciel de votre ordinateur hôte', None, 10053, None)
-BrokerProtocolHandler Unhandled exception in reader coro: ConnectionAbortedError(10053, 'Une connexion établie a été abandonnée par un logiciel de votre ordinateur hôte', None, 10053, None)
-BrokerProtocolHandler Unhandled exception in reader coro: ConnectionAbortedError(10053, 'Une connexion établie a été abandonnée par un logiciel de votre ordinateur hôte', None, 10053, None)
-BrokerProtocolHandler Unhandled exception in reader coro: ConnectionAbortedError(10053, 'Une connexion établie a été abandonnée par un logiciel de votre ordinateur hôte', None, 10053, None)
