@@ -1,5 +1,0 @@
--r requirements.txt
-reportlab==4.4.9
-cairosvg==2.9.1
-pypdf==6.10.0
-Pillow==12.3.0
