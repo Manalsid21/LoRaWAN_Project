@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+article/*.aux
+article/*.log
+article/*.out
+article/*.fls
+article/*.fdb_latexmk
+article/*.blg
+.codex-finalizer/

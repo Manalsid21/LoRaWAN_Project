@@ -1,0 +1,37 @@
+MQTT broker listening on 127.0.0.1:18883
+BrokerProtocolHandler Unhandled exception in reader coro: ConnectionAbortedError(10053, 'Une connexion établie a été abandonnée par un logiciel de votre ordinateur hôte', None, 10053, None)
+BrokerProtocolHandler Unhandled exception in reader coro: ConnectionAbortedError(10053, 'Une connexion établie a été abandonnée par un logiciel de votre ordinateur hôte', None, 10053, None)
+BrokerProtocolHandler Unhandled exception in reader coro: ConnectionAbortedError(10053, 'Une connexion établie a été abandonnée par un logiciel de votre ordinateur hôte', None, 10053, None)
+BrokerProtocolHandler Unhandled exception in reader coro: ConnectionAbortedError(10053, 'Une connexion établie a été abandonnée par un logiciel de votre ordinateur hôte', None, 10053, None)
+BrokerProtocolHandler Unhandled exception in reader coro: ConnectionAbortedError(10053, 'Une connexion établie a été abandonnée par un logiciel de votre ordinateur hôte', None, 10053, None)
+BrokerProtocolHandler Unhandled exception in reader coro: ConnectionAbortedError(10053, 'Une connexion établie a été abandonnée par un logiciel de votre ordinateur hôte', None, 10053, None)
+BrokerProtocolHandler Unhandled exception in reader coro: ConnectionAbortedError(10053, 'Une connexion établie a été abandonnée par un logiciel de votre ordinateur hôte', None, 10053, None)
+BrokerProtocolHandler Unhandled exception in reader coro: ConnectionAbortedError(10053, 'Une connexion établie a été abandonnée par un logiciel de votre ordinateur hôte', None, 10053, None)
+BrokerProtocolHandler Unhandled exception in reader coro: ConnectionAbortedError(10053, 'Une connexion établie a été abandonnée par un logiciel de votre ordinateur hôte', None, 10053, None)
+BrokerProtocolHandler Unhandled exception in reader coro: ConnectionAbortedError(10053, 'Une connexion établie a été abandonnée par un logiciel de votre ordinateur hôte', None, 10053, None)
+BrokerProtocolHandler Unhandled exception in reader coro: ConnectionAbortedError(10053, 'Une connexion établie a été abandonnée par un logiciel de votre ordinateur hôte', None, 10053, None)
+BrokerProtocolHandler Unhandled exception in reader coro: ConnectionAbortedError(10053, 'Une connexion établie a été abandonnée par un logiciel de votre ordinateur hôte', None, 10053, None)
+BrokerProtocolHandler Unhandled exception in reader coro: ConnectionAbortedError(10053, 'Une connexion établie a été abandonnée par un logiciel de votre ordinateur hôte', None, 10053, None)
+BrokerProtocolHandler Unhandled exception in reader coro: ConnectionAbortedError(10053, 'Une connexion établie a été abandonnée par un logiciel de votre ordinateur hôte', None, 10053, None)
+BrokerProtocolHandler Unhandled exception in reader coro: ConnectionAbortedError(10053, 'Une connexion établie a été abandonnée par un logiciel de votre ordinateur hôte', None, 10053, None)
+BrokerProtocolHandler Unhandled exception in reader coro: ConnectionAbortedError(10053, 'Une connexion établie a été abandonnée par un logiciel de votre ordinateur hôte', None, 10053, None)
+BrokerProtocolHandler Unhandled exception in reader coro: ConnectionAbortedError(10053, 'Une connexion établie a été abandonnée par un logiciel de votre ordinateur hôte', None, 10053, None)
+BrokerProtocolHandler Unhandled exception in reader coro: ConnectionAbortedError(10053, 'Une connexion établie a été abandonnée par un logiciel de votre ordinateur hôte', None, 10053, None)
+BrokerProtocolHandler Unhandled exception in reader coro: ConnectionAbortedError(10053, 'Une connexion établie a été abandonnée par un logiciel de votre ordinateur hôte', None, 10053, None)
+BrokerProtocolHandler Unhandled exception in reader coro: ConnectionAbortedError(10053, 'Une connexion établie a été abandonnée par un logiciel de votre ordinateur hôte', None, 10053, None)
+BrokerProtocolHandler Unhandled exception in reader coro: ConnectionAbortedError(10053, 'Une connexion établie a été abandonnée par un logiciel de votre ordinateur hôte', None, 10053, None)
+BrokerProtocolHandler Unhandled exception in reader coro: ConnectionAbortedError(10053, 'Une connexion établie a été abandonnée par un logiciel de votre ordinateur hôte', None, 10053, None)
+Unhandled exception in client_connected_cb
+transport: <_ProactorSocketTransport fd=952 read=<_OverlappedFuture pending cb=[_ProactorReadPipeTransport._loop_reading()]>>
+Traceback (most recent call last):
+  File "C:\Users\univers\Desktop\Master\S3\SMA\Projet\Projet SMA\Projet_LoRaWAN_Livrables\LoRaWAN_Project\.venv\Lib\site-packages\amqtt\broker.py", line 440, in stream_connected
+    await self._client_connected(listener_name, StreamReaderAdapter(reader), StreamWriterAdapter(writer))
+  File "C:\Users\univers\Desktop\Master\S3\SMA\Projet\Projet SMA\Projet_LoRaWAN_Livrables\LoRaWAN_Project\.venv\Lib\site-packages\amqtt\broker.py", line 472, in _client_connected
+    await self._handle_client_session(reader, writer, client_session, handler, server, listener_name)
+  File "C:\Users\univers\Desktop\Master\S3\SMA\Projet\Projet SMA\Projet_LoRaWAN_Livrables\LoRaWAN_Project\.venv\Lib\site-packages\amqtt\broker.py", line 601, in _handle_client_session
+    for topic in self._subscriptions:
+                 ^^^^^^^^^^^^^^^^^^^
+RuntimeError: dictionary changed size during iteration
+BrokerProtocolHandler Unhandled exception in reader coro: ConnectionAbortedError(10053, 'Une connexion établie a été abandonnée par un logiciel de votre ordinateur hôte', None, 10053, None)
+BrokerProtocolHandler Unhandled exception in reader coro: ConnectionAbortedError(10053, 'Une connexion établie a été abandonnée par un logiciel de votre ordinateur hôte', None, 10053, None)
+BrokerProtocolHandler Unhandled exception in reader coro: ConnectionAbortedError(10053, 'Une connexion établie a été abandonnée par un logiciel de votre ordinateur hôte', None, 10053, None)

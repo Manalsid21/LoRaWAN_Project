@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="https://example.org/lorawan-project.owl"
+         xmlns="https://example.org/lorawan-project.owl#">
+
+<owl:Ontology rdf:about="https://example.org/lorawan-project.owl"/>
+
+<owl:DatatypeProperty rdf:about="#criticality">
+  <rdfs:domain rdf:resource="#Application"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#maximumDutyCycle">
+  <rdfs:domain rdf:resource="#Regulation"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#minimumSF">
+  <rdfs:domain rdf:resource="#CoverageRule"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Application">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CriticalApplication">
+  <rdfs:subClassOf rdf:resource="#Application"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Regulation">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CoverageRule">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#alarm">
+  <rdf:type rdf:resource="#CriticalApplication"/>
+  <criticality rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</criticality>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#telemetry">
+  <rdf:type rdf:resource="#Application"/>
+  <criticality rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.0</criticality>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EU868ProjectBudget">
+  <rdf:type rdf:resource="#Regulation"/>
+  <maximumDutyCycle rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.01</maximumDutyCycle>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#HomogeneousCell">
+  <rdf:type rdf:resource="#CoverageRule"/>
+  <minimumSF rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</minimumSF>
+</owl:NamedIndividual>
+
+
+</rdf:RDF>

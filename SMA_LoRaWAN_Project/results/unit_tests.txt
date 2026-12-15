@@ -1,0 +1,12 @@
+test_airtime_reference_values (test_model.ModelTests.test_airtime_reference_values) ... ok
+test_capacity (test_model.ModelTests.test_capacity) ... ok
+test_duty_and_coverage_constraints (test_model.ModelTests.test_duty_and_coverage_constraints) ... ok
+test_exact_optimum_matches_enumeration (test_model.ModelTests.test_exact_optimum_matches_enumeration) ... ok
+test_jain_nonnegative_shares (test_model.ModelTests.test_jain_nonnegative_shares) ... ok
+test_ontology_queries (test_model.ModelTests.test_ontology_queries) ... ok
+test_weighted_potential_identity (test_model.ModelTests.test_weighted_potential_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.162s
+
+OK
