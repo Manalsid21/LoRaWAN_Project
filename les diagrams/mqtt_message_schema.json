@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SMA LoRaWAN MQTT message envelope (Message.to_dict)",
+  "description": "Schema documentaire de l'enveloppe construite par src/lorawan_sma/messaging.py.",
+  "type": "object",
+  "required": [
+    "source",
+    "value",
+    "unit",
+    "cycle",
+    "kind",
+    "ts",
+    "message_id",
+    "schema_version"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "message_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "value": {
+      "description": "Payload propre au topic : objet, liste ou valeur JSON."
+    },
+    "unit": {
+      "type": "string"
+    },
+    "cycle": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "correlation": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Identifiant request/reply ou command/ack facultatif."
+    }
+  },
+  "additionalProperties": true
+}
