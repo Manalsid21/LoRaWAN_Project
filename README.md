@@ -1,4 +1,5 @@
 # Spectrum and Duty-Cycle Sharing in Dense LoRaWAN Networks
+
 ## Utility-Based End Devices and Congestion Games
 
 Projet réalisé dans le cadre du module **Multi-Agent Systems Applied to IoT** — Master MSID, Semestre 3.
@@ -13,43 +14,50 @@ La réception radio reste représentée par un modèle analytique simplifié. Le
 
 ## 2. Équipe du projet
 
-| Nom | Adresse e-mail |
-|---|---|
-| Manal TIREKT | tirektbsnmanal@gmail.com |
-| Yasmine RIDOUANE | ridouane.yasmine83@gmail.com |
-| Imad MRABET | imad.mrabet94@gmail.com |
+| **Nom**          | **Adresse e-mail**                                                  |
+| ---------------- | ------------------------------------------------------------------- |
+| Manal TIREKT     | [tirektbsnmanal@gmail.com](mailto:tirektbsnmanal@gmail.com)         |
+| Yasmine RIDOUANE | [ridouane.yasmine83@gmail.com](mailto:ridouane.yasmine83@gmail.com) |
+| Imad MRABET      | [imad.mrabet94@gmail.com](mailto:imad.mrabet94@gmail.com)           |
 
-**Établissement :** Faculté des Sciences de Rabat  
-**Formation :** Master MSID — Semestre 3  
+**Établissement :** Faculté des Sciences de Rabat\
+**Formation :** Master MSID — Semestre 3\
 **Encadrant :** Dr. BADR EL KHALYLY
 
 ## 3. Architecture du projet
 
 Le dépôt est organisé autour de plusieurs composants regroupant l'implémentation du projet SMA LoRaWAN, les campagnes expérimentales complémentaires et les documents scientifiques associés.
 
-| Répertoire ou fichier | Rôle |
-|---|---|
-| `Article/` | Article scientifique au format IEEE, sources LaTeX et références bibliographiques. |
-| `les diagrams/` | Diagrammes de conception et de modélisation du système. |
-| `SMA_LoRaWAN_Project/` | Projet principal : implémentation des agents, modèle radio, stratégies de décision, communication MQTT et environnement de simulation. |
-| `SMA_LoRaWAN_Project/src/` | Code source du modèle multi-agent, des agents et des stratégies. |
-| `SMA_LoRaWAN_Project/broker/` | Composants liés au broker de communication. |
-| `SMA_LoRaWAN_Project/configs/` | Fichiers de configuration du projet. |
-| `SMA_LoRaWAN_Project/knowledge/` | Ontologie OWL et ressources de la base de connaissances. |
-| `SMA_LoRaWAN_Project/scripts/` | Scripts d'exécution, de génération et de vérification. |
-| `SMA_LoRaWAN_Project/tests/` | Tests unitaires et vérification du fonctionnement du modèle. |
-| `SMA_LoRaWAN_Project/results/` | Résultats des simulations, métriques, traces et figures générées. |
-| `SMA_LoRaWAN_Project/requirements.txt` | Dépendances Python du projet principal. |
-| `SMA_LoRaWAN_Project/compose.yaml` | Configuration Docker Compose pour les services associés au projet. |
-| `Research_Gap_e2_e3/` | Campagnes expérimentales complémentaires consacrées à l'étude de sensibilité E2 et E3. |
-| `Research_Gap_e2_e3/src/lorawan_sma/` | Modèle radio, agents, stratégies et exécution des simulations. |
-| `Research_Gap_e2_e3/experiments/e2_e3/` | Scripts et paramètres des expériences E2 et E3. |
-| `Research_Gap_e2_e3/knowledge/` | Ontologie OWL contenant les paramètres applicatifs et les règles de couverture. |
-| `Research_Gap_e2_e3/scripts/` | Scripts du broker MQTT et de vérification du code de référence. |
-| `Research_Gap_e2_e3/baseline_archive/` | Archives des résultats antérieurs et manifeste de référence. |
-| `Research_Gap_e2_e3/tests/` | Tests unitaires du modèle. |
-| `Research_Gap_e2_e3/requirements.txt` | Dépendances Python nécessaires aux campagnes expérimentales. |
-| `README.md` | Documentation générale et présentation de l'organisation du dépôt. |
+**Liens internes utiles :** [Article PDF](Article/main.pdf) · [Sources de l'article](Article/main.tex) · [Diagrammes UML](les%20diagrams/) · [Simulateur principal](SMA_LoRaWAN_Project/) · [Campagnes E2/E3](Research_Gap_e2_e3/).
+
+- **Spécification MQTT :** [Topics, QoS, retained, LWT et échanges entre agents](les%20diagrams/specification_mqtt.md).
+- **Schéma JSON des messages MQTT :** [Structure des messages et champs JSON](les%20diagrams/mqtt_message_schema.json).
+
+> **Emplacement des commandes :** les commandes du simulateur principal ci-dessous doivent être exécutées dans `SMA_LoRaWAN_Project/`, et non à la racine de `LoRaWAN_Project/`. Les commandes E2/E3 utilisent leur propre sous-projet.
+
+| **Répertoire ou fichier**               | **Rôle**                                                                                                                               |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `Article/`                              | Article scientifique au format IEEE, sources LaTeX et références bibliographiques.                                                     |
+| `les diagrams/`                         | Diagrammes de conception et de modélisation du système.                                                                                |
+| `SMA_LoRaWAN_Project/`                  | Projet principal : implémentation des agents, modèle radio, stratégies de décision, communication MQTT et environnement de simulation. |
+| `SMA_LoRaWAN_Project/src/`              | Code source du modèle multi-agent, des agents et des stratégies.                                                                       |
+| `SMA_LoRaWAN_Project/broker/`           | Composants liés au broker de communication.                                                                                            |
+| `SMA_LoRaWAN_Project/configs/`          | Fichiers de configuration du projet.                                                                                                   |
+| `SMA_LoRaWAN_Project/knowledge/`        | Ontologie OWL et ressources de la base de connaissances.                                                                               |
+| `SMA_LoRaWAN_Project/scripts/`          | Scripts d'exécution, de génération et de vérification.                                                                                 |
+| `SMA_LoRaWAN_Project/tests/`            | Tests unitaires et vérification du fonctionnement du modèle.                                                                           |
+| `SMA_LoRaWAN_Project/results/`          | Résultats des simulations, métriques, traces et figures générées.                                                                      |
+| `SMA_LoRaWAN_Project/requirements.txt`  | Dépendances Python du projet principal.                                                                                                |
+| `SMA_LoRaWAN_Project/compose.yaml`      | Configuration Docker Compose pour les services associés au projet.                                                                     |
+| `Research_Gap_e2_e3/`                   | Campagnes expérimentales complémentaires consacrées à l'étude de sensibilité E2 et E3.                                                 |
+| `Research_Gap_e2_e3/src/lorawan_sma/`   | Modèle radio, agents, stratégies et exécution des simulations.                                                                         |
+| `Research_Gap_e2_e3/experiments/e2_e3/` | Scripts et paramètres des expériences E2 et E3.                                                                                        |
+| `Research_Gap_e2_e3/knowledge/`         | Ontologie OWL contenant les paramètres applicatifs et les règles de couverture.                                                        |
+| `Research_Gap_e2_e3/scripts/`           | Scripts du broker MQTT et de vérification du code de référence.                                                                        |
+| `Research_Gap_e2_e3/baseline_archive/`  | Archives des résultats antérieurs et manifeste de référence.                                                                           |
+| `Research_Gap_e2_e3/tests/`             | Tests unitaires du modèle.                                                                                                             |
+| `Research_Gap_e2_e3/requirements.txt`   | Dépendances Python nécessaires aux campagnes expérimentales.                                                                           |
+| `README.md`                             | Documentation générale et présentation de l'organisation du dépôt.                                                                     |
 
 ### Campagnes expérimentales complémentaires : E2 et E3
 
@@ -62,13 +70,28 @@ Ces expériences reposent sur le modèle radio analytique et les stratégies de 
 
 Les résultats sont organisés séparément pour E2 et E3 et comprennent notamment les indicateurs expérimentaux (`results.csv`), les sorties détaillées (`raw/`), les paramètres d'exécution (`manifest.json`) et les journaux du broker MQTT (`broker.log`).
 
+Pour une **reproduction rapide** d'E2/E3 sous Linux ou WSL2, depuis la racine du dépôt :
+
+```bash
+cd Research_Gap_e2_e3
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python scripts/verify_baseline.py
+PYTHONPATH=src python -m unittest discover -s tests -v
+python experiments/e2_e3/run_e2_e3.py --experiment E2 --sizes 100 --seeds 11 --fractions 0.1 0.2 --strategies nash centralized
+python experiments/e2_e3/run_e2_e3.py --experiment E3 --sizes 100 --seeds 11 --budgets 32 16 8 --strategies nash centralized
+```
+
+Les paramètres des campagnes complètes et l'interprétation des résultats sont documentés dans [Research_Gap_e2_e3/README.md](Research_Gap_e2_e3/README.md). Ces commandes sont des exemples à exécuter : leur réussite doit être vérifiée dans l'environnement de remise.
+
 Les expériences utilisent Python 3.12 et peuvent être exécutées dans un environnement Linux compatible, notamment Ubuntu 24.04 sous WSL2.
 
 ## 4. Prérequis
 
 - Python 3.12
 - pip
-- Docker Desktop et Docker Compose (uniquement pour la méthode avec Mosquitto)
+- Docker Engine ou Docker Desktop avec Docker Compose (uniquement pour la méthode Mosquitto)
 - Visual Studio Code ou un autre éditeur Python
 
 Les bibliothèques nécessaires sont indiquées dans `requirements.txt`.
@@ -77,9 +100,10 @@ Les bibliothèques nécessaires sont indiquées dans `requirements.txt`.
 
 ### Sous Windows
 
-Ouvrir un terminal PowerShell à la racine du projet, puis exécuter :
+Ouvrir un terminal PowerShell à la racine du dépôt `LoRaWAN_Project`, puis exécuter :
 
 ```powershell
+cd SMA_LoRaWAN_Project
 py -3.12 -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
@@ -93,7 +117,10 @@ Si l’activation de l’environnement virtuel est bloquée, utiliser directemen
 
 ### Sous Linux / macOS
 
+Depuis la racine du dépôt :
+
 ```bash
+cd SMA_LoRaWAN_Project
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -101,7 +128,7 @@ python -m pip install -r requirements.txt
 
 ## 6. Exécution du simulateur
 
-Deux méthodes sont disponibles pour exécuter les expériences avec un broker MQTT.
+Deux méthodes sont disponibles pour exécuter les expériences avec un broker MQTT. **Les commandes de cette section (et des sections 8 et 9 consacrées au simulateur principal) sont à lancer depuis `SMA_LoRaWAN_Project/` après activation de son environnement virtuel.**
 
 ### Méthode A — Broker AMQTT intégré
 
@@ -109,13 +136,13 @@ Le script `execute_suite.py` démarre automatiquement un broker AMQTT sur `127.0
 
 Exemple pour exécuter le scénario Nash avec 100 terminaux :
 
-```bash
+```
 python scripts/execute_suite.py --sizes 100 --seeds 11 --scenarios nash --output results/demo
 ```
 
 Pour comparer les quatre politiques, retirer l'option `--scenarios nash` :
 
-```bash
+```
 python scripts/execute_suite.py --sizes 100 --seeds 11 --output results/demo
 ```
 
@@ -125,19 +152,19 @@ Ne pas démarrer un autre broker sur le même port pendant cette exécution.
 
 Démarrer le broker :
 
-```bash
+```
 docker compose up -d broker
 ```
 
 Lancer les expériences :
 
-```bash
+```
 python scripts/run_experiments.py --sizes 100 --seeds 11 --output results/demo
 ```
 
 Arrêter le broker :
 
-```bash
+```
 docker compose down
 ```
 
@@ -160,7 +187,7 @@ Les politiques sont comparées avec les mêmes paramètres expérimentaux afin d
 
 La commande suivante lance les expériences pour 100, 500 et 1 000 terminaux, avec cinq graines aléatoires et les quatre politiques :
 
-```bash
+```
 python scripts/execute_suite.py --sizes 100 500 1000 --seeds 11 22 33 44 55
 ```
 
@@ -170,7 +197,7 @@ Cette campagne correspond à 60 exécutions : trois tailles de réseau, cinq gra
 
 La commande suivante exécute cinq expériences de panne dans le scénario de consensus :
 
-```bash
+```
 python scripts/execute_suite.py --sizes 500 --seeds 11 22 33 44 55 --scenarios consensus --failure --output results/failure
 ```
 
@@ -178,7 +205,7 @@ La passerelle 1 perd sa connexion TCP au deuxième tour. Le broker MQTT publie a
 
 ### Génération des figures et vérification des résultats
 
-```bash
+```
 python scripts/generate_figures.py
 python scripts/check_results.py
 ```
@@ -189,20 +216,21 @@ Les figures et les tableaux sont générés à partir des fichiers de résultats
 
 Les tests unitaires se trouvent dans le dossier `tests/`. Le fichier présent est :
 
-```text
+```
 tests/test_model.py
+
 ```
 
 Pour les exécuter sous Windows avec PowerShell :
 
-```powershell
+```
 $env:PYTHONPATH="src"
 python -m unittest discover -s tests -v
 ```
 
 Sous Linux / macOS :
 
-```bash
+```
 export PYTHONPATH=src
 python -m unittest discover -s tests -v
 ```
@@ -221,15 +249,15 @@ Les tests vérifient notamment :
 
 Les performances des différentes politiques sont évaluées à l'aide des indicateurs suivants :
 
-| Métrique | Description |
-|---|---|
-| Global PDR | Taux moyen de réception sur l'ensemble des terminaux |
-| Critical PDR | Taux de réception des messages critiques |
-| Telemetry PDR | Taux de réception des messages de télémétrie |
-| Energy per Received Packet | Énergie de transmission attendue par paquet reçu |
-| Consensus Iterations | Nombre d'itérations nécessaires au consensus |
-| Price of Anarchy | Mesure de l'écart entre l'équilibre et l'optimum social |
-| Jain's Fairness Index | Mesure de l'équité des taux de réception |
+| **Métrique**               | **Description**                                         |
+| -------------------------- | ------------------------------------------------------- |
+| Global PDR                 | Taux moyen de réception sur l'ensemble des terminaux    |
+| Critical PDR               | Taux de réception des messages critiques                |
+| Telemetry PDR              | Taux de réception des messages de télémétrie            |
+| Energy per Received Packet | Énergie de transmission attendue par paquet reçu        |
+| Consensus Iterations       | Nombre d'itérations nécessaires au consensus            |
+| Price of Anarchy           | Mesure de l'écart entre l'équilibre et l'optimum social |
+| Jain's Fairness Index      | Mesure de l'équité des taux de réception                |
 
 Le ratio observé entre l'optimum et un équilibre trouvé dans les grandes instances ne doit pas être confondu avec le pire cas du Price of Anarchy. Ce dernier est calculé par énumération uniquement sur des instances réduites.
 
@@ -260,9 +288,10 @@ Le projet comprend :
 - l'ontologie OWL documentée ;
 - les résultats, les traces et les figures générées ;
 - les tests unitaires ;
-- les supports de présentation orale.
+- les supports de présentation orale
 
 ## 13. Accès au dépôt du projet
 
-Le lien GitHub ou Google Drive sera ajouté après la création du dépôt et la vérification des droits d'accès de l'enseignant.
+Dépôt de référence : [LoRaWAN_Project sur GitHub](https://github.com/Manalsid21/LoRaWAN_Project).
 
+Pour l'article final, ouvrir directement [Article/main.pdf](Article/main.pdf).
