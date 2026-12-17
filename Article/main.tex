@@ -12,7 +12,7 @@
   pdfsubject={Multi-agent resource allocation in dense LoRaWAN networks},
   pdfkeywords={LoRaWAN, congestion games, Nash equilibrium, distributed consensus, MQTT, MILP}
 }
-\usepackage{cuted}
+
 \usepackage{capt-of}
 \usepackage{colortbl}
 \usepackage{microtype}
@@ -45,7 +45,6 @@ Supervised by: Dr. Badr El Khalyly
 \renewcommand{\textfraction}{0.02}
 \setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
 \setlength{\intextsep}{6pt plus 2pt minus 2pt}
-\setlength{\stripsep}{8pt plus 1pt minus 1pt}
 \begin{document}
 \maketitle
 
@@ -82,21 +81,24 @@ Related LoRaWAN methods include channel-selection games~\cite{khawam2022}, game-
 
 Our focused gap concerns comparing feasible individual adaptation with a class-weighted centralized optimum within one specified analytical model as critical-device prevalence and admission quota vary independently. E2/E3 measure this trade-off; they do not propose a new optimizer. Table~\ref{tab:gap} positions the eight selected studies.
 
-\begin{strip}
+\begin{figure*}[!t]
 \centering
 \captionof{table}{Comparative matrix of eight related studies, their methodological scope and the corresponding experimental focus of this work.}
 \label{tab:gap}
 \begingroup\scriptsize\setlength{\tabcolsep}{3.0pt}\renewcommand{\arraystretch}{1.14}
 \begin{tabularx}{\textwidth}{@{}p{.18\textwidth}p{.26\textwidth}p{.26\textwidth}X@{}}
 \toprule
-\textbf{Studies} & \textbf{Methods/objective} & \textbf{Outside the present evaluation} & \textbf{Focus of this study}\\\midrule
+\rowcolor{MQTTHeader}
+\textcolor{white}{\textbf{Studies}} & \textcolor{white}{\textbf{Methods/objective}} & \textcolor{white}{\textbf{Outside the present evaluation}} & \textcolor{white}{\textbf{Focus of this study}}\\\midrule
+\rowcolor{MQTTStripe}
 Khawam~\cite{khawam2022}; Al-Gumaei~\cite{algumaei2022} & Channel-selection games; game-based power optimization & Multi-operator competition and transmit-power/SINR optimization & Feasible Nash vs. class-weighted social welfare\\
 Garrido-Hidalgo~\cite{garrido2023}; Spadaccino~\cite{spadaccino2024} & Multi-agent online allocation; distributed acceleration & Their implementations' runtime/complexity is not benchmarked here & Fixed-model admission, seeded reproducibility\\
+\rowcolor{MQTTStripe}
 Acosta-Garcia~\cite{acosta2026}; Liu~\cite{liu2026} & Priority-aware adaptive traffic; synchronized transmissions & Adaptive packet generation and TDMA-style synchronization & E2 criticality fraction and E3 analytical capacity\\
 Hoang~\cite{hoang2026}; Zou~\cite{zou2024} & Spatial multi-gateway analysis; fault-tolerant consensus survey & Real spatial interference and Byzantine/partition failures & Disclose radio assumptions; crash/LWT recovery only\\
 \bottomrule
 \end{tabularx}\endgroup
-\end{strip}
+\end{figure*}
 
 
 
@@ -110,7 +112,7 @@ Hoang~\cite{hoang2026}; Zou~\cite{zou2024} & Spatial multi-gateway analysis; fau
 % FIGURE 1 - SYSTEM ARCHITECTURE
 % ================================================
 
-\begin{strip}
+\begin{figure*}[!t]
 
 \centering
 
@@ -129,8 +131,7 @@ are software models, not deployed hardware.
 }
 
 \label{fig:architecture}
-
-\end{strip}
+\par\end{figure*}
 
 
 % ================================================
@@ -138,32 +139,26 @@ are software models, not deployed hardware.
 % ================================================
 
 \subsection{Agents, Knowledge, and Control Plane}
-The abstract \code{Agent} updates state and advances the simulation; \code{UtilityAgent} adds decision and utility methods. Its specializations are \code{EndDeviceAgent}, \code{GatewayAgent}, \code{NetworkServerAgent}, and \code{ApplicationAgent}. Figures~\ref{fig:agents} and~\ref{fig:services} show their class structure.
+Figure~\ref{fig:agents} summarizes the main software structure with one unified class diagram. \code{UtilityAgent} extends \code{Agent}; its four specializations handle channel/SF choices (\code{EndDeviceAgent}), load estimation (\code{GatewayAgent}), serial admission (\code{NetworkServerAgent}), and priority rules (\code{ApplicationAgent}). The \code{Runtime} selects uncoordinated, Nash, consensus, or MILP strategies, while \code{KnowledgeBase}, \code{MqttClient}, \code{Sensor}, and \code{Actuator} support execution.
 
 % ================================================
 % FIGURE 2 - AGENT CLASS DIAGRAM
 % ================================================
 
-\begin{strip}
+\begin{figure*}[!t]
 
 \centering
 
 \includegraphics[
-    width=0.70\textwidth,
-    height=0.60\textheight,
+    width=0.95\textwidth,
+    height=0.85\textheight,
     keepaspectratio
 ]{figures/classes.png}
 
-\captionof{figure}{
-Agent-class diagram. Inheritance uses hollow
-triangles; the filled diamond signifies composition. Associations display multiplicities.
-Agents query an OWL knowledge base and
-use the MQTT transport.
-}
+\captionof{figure}{Unified UML class diagram: agents, utility and game classes, four allocation strategies, OWL knowledge, and MQTT-based control. Triangles denote inheritance; diamonds denote composition.}
 
 \label{fig:agents}
-
-\end{strip}
+\par\end{figure*}
 
 The end-device agent updates its state from synthetic sensor measurements:
 \begin{equation}S_t=\mathrm{Model}(S_{t-1},O_t,A_{t-1}).\end{equation}
@@ -174,36 +169,6 @@ The agent stores observations and previous allocation, queries the ontology for 
 The OWL ontology specifies application priorities, regulations, and coverage: alarm and telemetry weights are 5 and 1, the terminal duty budget is 0.01, and minimum SF is 7 for homogeneous coverage. Owlready2 queries explicit assertions~\cite{owl}, without an external reasoner.
 
 End devices independently propose utility-maximizing actions. The network server enforces centralized admission control and ordered commits: capacity is checked before execution, and allocation state changes only after simulated actuator acknowledgement. Gateway load estimates remain distributed. Removing centralized ordering would require another reservation protocol and proof.
-
-% ================================================
-% FIGURE 3 - UML COORDINATION CLASS DIAGRAM
-% ================================================
-
-\begin{strip}
-
-\centering
-
-\includegraphics[
-    width=0.70\textwidth,
-    height=0.60\textheight,
-    keepaspectratio
-]{figures/classes_coordination.pdf}
-
-\captionof{figure}{
-Supporting classes and the Strategy pattern.
-The runtime environment adopts one of four interchangeable
-policies. Sensor, actuator, message, game,
-and consensus classes complete the class structure.
-Cross-view links to MQTT and utility
-evaluation are illustrated in the complete class
-diagram in the supplementary design files.
-}
-
-\label{fig:services}
-
-\end{strip}
-
-
 
 % ==================================================
 % MQTT PROTOCOL
@@ -217,7 +182,7 @@ Each run uses a unique \code{study/\{run\}} namespace. Table~\ref{tab:mqtt} spec
 % MQTT TABLE - COLORED IEEE STYLE
 % ==================================================
 
-\begin{strip}
+\begin{figure*}[!t]
 
 \centering
 
@@ -325,7 +290,7 @@ QoS, Retained Messages, and LWT
 
 \endgroup
 
-\end{strip}
+\end{figure*}
 
 
 The subscriptions \path|study/{run}/lora/consensus/estimate/+| and \path|study/{run}/#| illustrate single- and multilevel wildcards. QoS~1 can duplicate delivery; absolute resource-setting commands are idempotent when side-effect-free. Actuator state is retained for recovery, commands are not retained, and epoch identifiers reject obsolete gossip. Stronger replay protection remains future work.
@@ -372,7 +337,7 @@ The utility-maximizing action is $a_i^*\in\arg\max_{a_i\in\A_i(a_{-i})}U_i(a_i,a
 % UML SEQUENCE DIAGRAM - DECISION CYCLE
 % ================================================
 
-\begin{strip}
+\begin{figure*}[!t]
 
 \centering
 
@@ -380,17 +345,15 @@ The utility-maximizing action is $a_i^*\in\arg\max_{a_i\in\A_i(a_{-i})}U_i(a_i,a
     width=1\textwidth,
     height=0.65\textheight,
     keepaspectratio
-]{figures/decision_cycle.pdf}
+]{figures/decision_cycle.png}
 
 \captionof{figure}{
-UML sequence diagram illustrating the full multi-agent decision cycle, comprising state updates, knowledge-base queries, utility evaluation, distributed consensus iterations,
-convergence or timeout handling, and actuator
-command acknowledgement.
+UML interaction diagram for the main allocation cycle: sensor observation, ontology query, gateway consensus, admission control, actuator command, and acknowledgement. All control messages traverse MQTT.
 }
 
 \label{fig:sequence}
 
-\end{strip}
+\end{figure*}
 
 
 \subsection{Distributed Gateway Consensus and Restricted Commands}
@@ -550,7 +513,7 @@ JSON/MQTT traces record allocations, hashes, seeds, and convergence certificates
 % FIGURE - GLOBAL AND CRITICAL PDR
 % ================================================
 
-\begin{strip}
+\begin{figure*}[!t]
 \centering
 
 \begin{minipage}[c]{0.48\textwidth}
@@ -580,7 +543,7 @@ deviation from five fixed seeds.
 
 \label{fig:density}
 
-\end{strip}
+\end{figure*}
 
 
 \input{results_table.tex}
@@ -596,7 +559,7 @@ At lower densities, optimizing weighted reception minus energy can slightly lowe
 % FIGURE - CONVERGENCE AND ENERGY/FAIRNESS
 % =====================================================
 
-\begin{strip}
+\begin{figure*}[!t]
 \centering
 
 \begin{minipage}[t]{0.48\textwidth}
@@ -618,7 +581,7 @@ These metrics omit MQTT and radio downlink energy.
 }
 \label{fig:convergence}
 
-\end{strip}
+\end{figure*}
 
 
 All recorded Nash and consensus runs converge with explicit feasible-equilibrium certificates. At 500 devices, consensus averages \ConsensusRounds{} decision rounds versus \NashRounds{} for unrestricted Nash; the 16-command budget and extra scans contribute to this difference, which is not radio downlink airtime.
@@ -633,22 +596,33 @@ In a four-device, four-resource reduced game, enumeration of 625 profiles (inclu
 
 \subsection{Sensitivity Experiment E2: Critical-Device Proportion}
 E2 holds the analytical per-resource packet budget at 32, varies critical-device prevalence across 10--50\%, and compares feasible Nash with the same certified aggregate MILP at $N\in\{500,1000\}$. Each configuration uses seeds 11, 22, 33, 44 and 55 with matched class counts. For seed $s$, the relative welfare gain is $g_s=100(W_{\mathrm{MILP},s}-W_{\mathrm{Nash},s})/W_{\mathrm{Nash},s}$; tables report the mean and sample standard deviation of the five \emph{individual ratios}, not the ratio of means.
-\begin{strip}
+\begin{figure*}[!t]
 \centering
 \captionof{table}{E2: mean weighted utility ($W$), relative MILP gain $g\pm\mathrm{SD}$ (percent), and critical-class PDR ($P_c$, percent). Five paired seeds per configuration, fixed budget 32.}
 \label{tab:e2}
 \begingroup\footnotesize\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.12}
 \begin{tabular}{@{}rrrrrrr@{}}\toprule
-$N$ & Critical (\%) & $W_N$ & $W_M$ & $g\pm\mathrm{SD}$ (\%) & $P_{c,N}$ & $P_{c,M}$\\\midrule
+\rowcolor{MQTTHeader}
+\textcolor{white}{\textbf{$N$}} & \textcolor{white}{\textbf{Critical (\%)}} & \textcolor{white}{\textbf{$W_N$}} & \textcolor{white}{\textbf{$W_M$}} & \textcolor{white}{\textbf{$g\pm\mathrm{SD}$ (\%)}} & \textcolor{white}{\textbf{$P_{c,N}$}} & \textcolor{white}{\textbf{$P_{c,M}$}}\\\midrule
+\rowcolor{MQTTStripe}
 500 & 10 & 633.5 & 646.1 & 2.00 $\pm$ 0.38 & 91.51 & 97.83 \\
+\rowcolor{MQTTStripe}
 500 & 20 & 818.0 & 841.5 & 2.88 $\pm$ 0.33 & 91.88 & 97.77 \\
+\rowcolor{MQTTStripe}
 500 & 30 & 1001.0 & 1034.1 & 3.31 $\pm$ 0.12 & 91.76 & 97.27 \\
+\rowcolor{MQTTStripe}
 500 & 40 & 1180.3 & 1225.8 & 3.85 $\pm$ 0.21 & 91.23 & 96.91 \\
+\rowcolor{MQTTStripe}
 500 & 50 & 1362.8 & 1412.8 & 3.67 $\pm$ 0.25 & 91.23 & 96.23 \\
+\rowcolor{MQTTStripe}
 1000 & 10 & 688.9 & 877.5 & 27.43 $\pm$ 3.27 & 50.63 & 97.77 \\
+\rowcolor{MQTTStripe}
 1000 & 20 & 892.7 & 1261.7 & 41.34 $\pm$ 1.47 & 50.79 & 96.91 \\
+\rowcolor{MQTTStripe}
 1000 & 30 & 1056.3 & 1633.4 & 54.72 $\pm$ 4.04 & 47.49 & 95.58 \\
+\rowcolor{MQTTStripe}
 1000 & 40 & 1267.2 & 1980.8 & 56.32 $\pm$ 1.13 & 48.80 & 93.40 \\
+\rowcolor{MQTTStripe}
 1000 & 50 & 1466.8 & 2283.3 & 55.68 $\pm$ 1.89 & 49.02 & 90.07 \\
 \bottomrule\end{tabular}\endgroup
 \par\smallskip
@@ -659,7 +633,7 @@ $N$ & Critical (\%) & $W_N$ & $W_M$ & $g\pm\mathrm{SD}$ (\%) & $P_{c,N}$ & $P_{c
 \begin{minipage}{.485\textwidth}\includegraphics[width=\linewidth,height=.20\textheight,keepaspectratio]{figures/E2_critical_PDR.pdf}\end{minipage}
 \captionof{figure}{E2: MILP-over-Nash welfare gain versus critical-device share (left; bars: sample SD over five seeds), and critical-device expected PDR at $N=1000$ (right). Both plots summarize the five-seed experiments at the stated settings.}\label{fig:e2}
 \end{minipage}
-\end{strip}
+\end{figure*}
 
 At 500 devices the mean gain is only 2.00--3.85\%. At 1,000 devices it reaches 56.32\% with 40\% critical terminals, then slightly decreases to 55.68\% at 50\%. At 50\% criticality and $N=1000$, the critical PDR under MILP is 90.07\% versus 49.02\% for Nash; the \emph{telemetry} PDR falls to approximately 7.99\% under MILP versus 50.04\% under Nash. This is a severe class-service trade-off, not a global reliability improvement. Figure~\ref{fig:e2} shows the gain and the conditional class-PDR trend.
 
@@ -667,18 +641,25 @@ At 500 devices the mean gain is only 2.00--3.85\%. At 1,000 devices it reaches 5
 
 E3 fixes critical prevalence at 20\% and varies the administrative quota among 8, 16, and 32 packets/resource/period for the same sizes and five paired seeds. This is an analytical admission quota, not a measured LoRaWAN demodulation limit. Its 20\%-critical, quota-32 configurations overlap E2; they appear in both campaign designs but do not constitute independent evidence.
 
-\begin{strip}
+\begin{figure*}[!t]
 \centering
 \captionof{table}{E3: same measures as Table~\ref{tab:e2}, with 20\% critical devices; quota $K$ in packets/resource/period. Five paired seeds per configuration.}
 \label{tab:e3}
 \begingroup\footnotesize\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.12}
 \begin{tabular}{@{}rrrrrrr@{}}\toprule
-$N$ & $K$ & $W_N$ & $W_M$ & $g\pm\mathrm{SD}$ (\%) & $P_{c,N}$ & $P_{c,M}$\\\midrule
+\rowcolor{MQTTHeader}
+\textcolor{white}{\textbf{$N$}} & \textcolor{white}{\textbf{$K$}} & \textcolor{white}{\textbf{$W_N$}} & \textcolor{white}{\textbf{$W_M$}} & \textcolor{white}{\textbf{$g\pm\mathrm{SD}$ (\%)}} & \textcolor{white}{\textbf{$P_{c,N}$}} & \textcolor{white}{\textbf{$P_{c,M}$}}\\\midrule
+\rowcolor{MQTTStripe}
 500 & 8 & 239.3 & 529.1 & 124.37 $\pm$ 31.40 & 25.74 & 98.19 \\
+\rowcolor{MQTTStripe}
 500 & 16 & 473.5 & 655.3 & 38.44 $\pm$ 2.78 & 52.87 & 98.32 \\
+\rowcolor{MQTTStripe}
 500 & 32 & 818.0 & 841.5 & 2.88 $\pm$ 0.33 & 91.88 & 97.77 \\
+\rowcolor{MQTTStripe}
 1000 & 8 & 251.1 & 690.4 & 175.67 $\pm$ 15.13 & 14.34 & 69.26 \\
+\rowcolor{MQTTStripe}
 1000 & 16 & 486.7 & 1034.4 & 112.69 $\pm$ 6.07 & 28.08 & 96.55 \\
+\rowcolor{MQTTStripe}
 1000 & 32 & 892.7 & 1261.7 & 41.34 $\pm$ 1.47 & 50.79 & 96.91 \\
 \bottomrule\end{tabular}\endgroup
 \par\smallskip
@@ -689,7 +670,7 @@ $N$ & $K$ & $W_N$ & $W_M$ & $g\pm\mathrm{SD}$ (\%) & $P_{c,N}$ & $P_{c,M}$\\\mid
 \begin{minipage}{.485\textwidth}\includegraphics[width=\linewidth,height=.20\textheight,keepaspectratio]{figures/E3_critical_PDR.pdf}\end{minipage}
 \captionof{figure}{E3: MILP-over-Nash weighted-utility gain versus packet quota (left; bars: sample SD) and critical-class PDR at $N=1000$ (right). Values summarize paired simulations and represent analytical, rather than physical-radio, reception estimates.}\label{fig:e3}
 \end{minipage}
-\end{strip}
+\end{figure*}
 
 With $N=1000$ and $K=8$, mean relative utility gain is $175.67\%$ (sample SD: $15.13$ percentage points), while critical PDR is 69.26\% under MILP versus 14.34\% under Nash. At $K=16$, the gain decreases to $112.69\pm6.07$\%, and at $K=32$ to $41.34\pm1.47$\%. The effect is stronger under scarcity and should not be interpreted as MILP recovering all deferred packets. In the $N=1000$, $K=8$ configuration, both policies admit the same 144 devices, reallocating the limited slots differently. Admission constraints determine the global service ceiling, while the objective changes \emph{which} class receives it.
 
